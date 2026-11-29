@@ -1261,7 +1261,7 @@ do
 	local name = title(faceF, UDim2.fromScale(0.62, 0.62), UDim2.fromScale(0.07, 0.17), 30, "SPECIAL")
 	name.TextXAlignment = Enum.TextXAlignment.Left
 	name.ZIndex = 2
-	local count = title(faceF, UDim2.fromScale(0.28, 0.55), UDim2.fromScale(0.67, 0.2), 26, "0/40")
+	local count = title(faceF, UDim2.fromScale(0.28, 0.55), UDim2.fromScale(0.67, 0.2), 26, "0/60")
 	count.TextXAlignment = Enum.TextXAlignment.Right
 	count.ZIndex = 2
 	pressable(b)
@@ -1332,7 +1332,7 @@ SI.lay:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
 	SI.grid.CanvasSize = UDim2.fromOffset(0, SI.lay.AbsoluteContentSize.Y + 12)
 end)
 for z = 1, NZ do
-	for k = 1, 2 do
+	for k = 1, 3 do -- v308: 3rd = the store special (Royal Egg)
 		local pet = { z = z, i = 5, t = 1, v = 200 + k }
 		local card = make("TextButton", { AutoButtonColor = false, Text = "", LayoutOrder = z * 2 + k, ZIndex = 2 }, SI.grid)
 		face(card, GREY, 0.14)
@@ -1342,7 +1342,7 @@ for z = 1, NZ do
 		q.TextColor3 = Color3.fromRGB(150, 152, 168)
 		q:FindFirstChildOfClass("UIStroke").Transparency = 1
 		q.ZIndex = 3
-		local zl = title(card, UDim2.fromScale(0.9, 0.1), UDim2.fromScale(0.05, 0.72), 20, (C.ZONES[z].name):upper())
+		local zl = title(card, UDim2.fromScale(0.9, 0.1), UDim2.fromScale(0.05, 0.72), 20, k == 3 and "ROYAL EGG" or (C.ZONES[z].name):upper())
 		zl.Font = Enum.Font.FredokaOne
 		zl.ZIndex = 3
 		local oddsL = title(card, UDim2.fromScale(0.86, 0.09), UDim2.fromScale(0.07, 0.85), 18, "1 in " .. C.comma(C.rarOf(pet).odds))
@@ -1354,9 +1354,9 @@ for z = 1, NZ do
 		card.Activated:Connect(function()
 			local sp = C.specialOf(pet)
 			if SI.found[key] then
-				indexInfo.Text = sp.name .. "  -  SPECIAL  -  1 in " .. C.comma(C.rarOf(pet).odds) .. "  -  $" .. C.fmt(C.petIncome(pet)) .. "/s"
+				indexInfo.Text = sp.name .. "  -  SPECIAL  -  1 in " .. C.comma(C.rarOf(pet).odds) .. "  -  " .. (sp.f < 2 and ("+" .. math.floor((sp.f - 1) * 100 + 0.5) .. "%") or ("x" .. sp.f)) .. " your best pet"
 			else
-				indexInfo.Text = "???  -  SPECIAL  -  1 in " .. C.comma(C.rarOf(pet).odds) .. "  -  falls in " .. C.ZONES[z].name
+				indexInfo.Text = "???  -  SPECIAL  -  1 in " .. C.comma(C.rarOf(pet).odds) .. "  -  " .. (k == 3 and ("Royal Egg in " .. C.ZONES[z].name) or ("falls in " .. C.ZONES[z].name))
 			end
 		end)
 	end
@@ -1401,11 +1401,11 @@ refreshIndex = function()
 	end
 	do
 		local t = tabs.S
-		t.count.Text = nS .. "/40"
+		t.count.Text = nS .. "/60"
 		local col = (selZone == "S") and TAB_ON or SI.SPC
 		tint(t.face, col)
 		t.lip.BackgroundColor3 = darker(col, 0.45)
-		t.count.TextColor3 = (nS == 40) and YELLOW or WHITE
+		t.count.TextColor3 = (nS == 60) and YELLOW or WHITE
 	end
 	local special = selZone == "S"
 	SI.grid.Visible = special

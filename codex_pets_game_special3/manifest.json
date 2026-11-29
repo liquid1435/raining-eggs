@@ -1,0 +1,883 @@
+[
+ {
+  "name": "Golden Clover Fox",
+  "variant": 1,
+  "zone": "Sunny Meadow",
+  "zone_number": "S1",
+  "rarity": "Rare",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/303_Golden Clover Fox",
+  "files": [
+   "Golden Clover Fox.fbx",
+   "Golden Clover Fox.png",
+   "Golden Clover Fox_Gold.png",
+   "Golden Clover Fox_Rainbow.png",
+   "Golden Clover Fox_Emission.png",
+   "Golden Clover Fox_Flow.png",
+   "Golden Clover Fox_Lum.png"
+  ],
+  "triangles": 6570,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "special_version": 2,
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Golden Clover Fox_Flow.png",
+   "brightness": "Golden Clover Fox_Lum.png",
+   "preview": "renders/sheet_SP2_A.png"
+  }
+ },
+ {
+  "name": "Truffle Dragon",
+  "variant": 1,
+  "zone": "Mushroom Grove",
+  "zone_number": "S2",
+  "rarity": "Rare",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/306_Truffle Dragon",
+  "files": [
+   "Truffle Dragon.fbx",
+   "Truffle Dragon.png",
+   "Truffle Dragon_Gold.png",
+   "Truffle Dragon_Rainbow.png",
+   "Truffle Dragon_Emission.png",
+   "Truffle Dragon_Flow.png",
+   "Truffle Dragon_Lum.png"
+  ],
+  "triangles": 6820,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "special_version": 2,
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Truffle Dragon_Flow.png",
+   "brightness": "Truffle Dragon_Lum.png",
+   "preview": "renders/sheet_SP2_A.png"
+  }
+ },
+ {
+  "name": "Lollipop Drake",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Candy Canyon",
+  "zone_number": "S3",
+  "rarity": "Rare",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/309_Lollipop Drake",
+  "files": [
+   "Lollipop Drake.fbx",
+   "Lollipop Drake.png",
+   "Lollipop Drake_Gold.png",
+   "Lollipop Drake_Rainbow.png",
+   "Lollipop Drake_Emission.png",
+   "Lollipop Drake_Flow.png",
+   "Lollipop Drake_Lum.png"
+  ],
+  "triangles": 6788,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Lollipop Drake_Flow.png",
+   "brightness": "Lollipop Drake_Lum.png",
+   "preview": "renders/sheet_SP2_B.png"
+  }
+ },
+ {
+  "name": "Windup Dragon",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Toy Town",
+  "zone_number": "S4",
+  "rarity": "Rare",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/312_Windup Dragon",
+  "files": [
+   "Windup Dragon.fbx",
+   "Windup Dragon.png",
+   "Windup Dragon_Gold.png",
+   "Windup Dragon_Rainbow.png",
+   "Windup Dragon_Emission.png",
+   "Windup Dragon_Flow.png",
+   "Windup Dragon_Lum.png"
+  ],
+  "triangles": 6844,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Windup Dragon_Flow.png",
+   "brightness": "Windup Dragon_Lum.png",
+   "preview": "renders/sheet_SP2_B.png"
+  }
+ },
+ {
+  "name": "Coral Throne Turtle",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Crystal Coast",
+  "zone_number": "S5",
+  "rarity": "Rare",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/315_Coral Throne Turtle",
+  "files": [
+   "Coral Throne Turtle.fbx",
+   "Coral Throne Turtle.png",
+   "Coral Throne Turtle_Gold.png",
+   "Coral Throne Turtle_Rainbow.png",
+   "Coral Throne Turtle_Emission.png",
+   "Coral Throne Turtle_Flow.png",
+   "Coral Throne Turtle_Lum.png"
+  ],
+  "triangles": 6114,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Coral Throne Turtle_Flow.png",
+   "brightness": "Coral Throne Turtle_Lum.png",
+   "preview": "renders/sheet_SP2_C.png"
+  }
+ },
+ {
+  "name": "Bone Dragon",
+  "special_version": 2,
+  "coat_key": "Bone Dragon [Special]",
+  "variant": 1,
+  "zone": "Spooky Hollow",
+  "zone_number": "S6",
+  "rarity": "Rare",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/318_Bone Dragon",
+  "files": [
+   "Bone Dragon.fbx",
+   "Bone Dragon.png",
+   "Bone Dragon_Gold.png",
+   "Bone Dragon_Rainbow.png",
+   "Bone Dragon_Emission.png",
+   "Bone Dragon_Flow.png",
+   "Bone Dragon_Lum.png"
+  ],
+  "triangles": 6700,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Bone Dragon_Flow.png",
+   "brightness": "Bone Dragon_Lum.png",
+   "preview": "renders/sheet_SP2_C.png"
+  }
+ },
+ {
+  "name": "Lightning Wyvern",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Thunder Peaks",
+  "zone_number": "S7",
+  "rarity": "Rare",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/321_Lightning Wyvern",
+  "files": [
+   "Lightning Wyvern.fbx",
+   "Lightning Wyvern.png",
+   "Lightning Wyvern_Gold.png",
+   "Lightning Wyvern_Rainbow.png",
+   "Lightning Wyvern_Emission.png",
+   "Lightning Wyvern_Flow.png",
+   "Lightning Wyvern_Lum.png"
+  ],
+  "triangles": 6830,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Lightning Wyvern_Flow.png",
+   "brightness": "Lightning Wyvern_Lum.png",
+   "preview": "renders/sheet_SP2_D.png"
+  }
+ },
+ {
+  "name": "Synthwave Dragon",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Neon City",
+  "zone_number": "S8",
+  "rarity": "Rare",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/324_Synthwave Dragon",
+  "files": [
+   "Synthwave Dragon.fbx",
+   "Synthwave Dragon.png",
+   "Synthwave Dragon_Gold.png",
+   "Synthwave Dragon_Rainbow.png",
+   "Synthwave Dragon_Emission.png",
+   "Synthwave Dragon_Flow.png",
+   "Synthwave Dragon_Lum.png"
+  ],
+  "triangles": 6578,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Synthwave Dragon_Flow.png",
+   "brightness": "Synthwave Dragon_Lum.png",
+   "preview": "renders/sheet_SP2_D.png"
+  }
+ },
+ {
+  "name": "Halo Griffin",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Cloud Kingdom",
+  "zone_number": "S9",
+  "rarity": "Rare",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/327_Halo Griffin",
+  "files": [
+   "Halo Griffin.fbx",
+   "Halo Griffin.png",
+   "Halo Griffin_Gold.png",
+   "Halo Griffin_Rainbow.png",
+   "Halo Griffin_Emission.png",
+   "Halo Griffin_Flow.png",
+   "Halo Griffin_Lum.png"
+  ],
+  "triangles": 6968,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Halo Griffin_Flow.png",
+   "brightness": "Halo Griffin_Lum.png",
+   "preview": "renders/sheet_SP2_E.png"
+  }
+ },
+ {
+  "name": "Gilded Lion King",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Golden Nest",
+  "zone_number": "S10",
+  "rarity": "Rare",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/330_Gilded Lion King",
+  "files": [
+   "Gilded Lion King.fbx",
+   "Gilded Lion King.png",
+   "Gilded Lion King_Gold.png",
+   "Gilded Lion King_Rainbow.png",
+   "Gilded Lion King_Emission.png",
+   "Gilded Lion King_Flow.png",
+   "Gilded Lion King_Lum.png"
+  ],
+  "triangles": 5996,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Gilded Lion King_Flow.png",
+   "brightness": "Gilded Lion King_Lum.png",
+   "preview": "renders/sheet_SP2_E.png"
+  }
+ },
+ {
+  "name": "Starforged Dragon",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Cosmic Nest",
+  "zone_number": "S11",
+  "rarity": "Rare",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/333_Starforged Dragon",
+  "files": [
+   "Starforged Dragon.fbx",
+   "Starforged Dragon.png",
+   "Starforged Dragon_Gold.png",
+   "Starforged Dragon_Rainbow.png",
+   "Starforged Dragon_Emission.png",
+   "Starforged Dragon_Flow.png",
+   "Starforged Dragon_Lum.png"
+  ],
+  "triangles": 6744,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Starforged Dragon_Flow.png",
+   "brightness": "Starforged Dragon_Lum.png",
+   "preview": "renders/sheet_SP2_F.png"
+  }
+ },
+ {
+  "name": "Eclipse Unicorn",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Moon Craters",
+  "zone_number": "S12",
+  "rarity": "Rare",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/336_Eclipse Unicorn",
+  "files": [
+   "Eclipse Unicorn.fbx",
+   "Eclipse Unicorn.png",
+   "Eclipse Unicorn_Gold.png",
+   "Eclipse Unicorn_Rainbow.png",
+   "Eclipse Unicorn_Emission.png",
+   "Eclipse Unicorn_Flow.png",
+   "Eclipse Unicorn_Lum.png"
+  ],
+  "triangles": 6932,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Eclipse Unicorn_Flow.png",
+   "brightness": "Eclipse Unicorn_Lum.png",
+   "preview": "renders/sheet_SP2_F.png"
+  }
+ },
+ {
+  "name": "Galactic Manta",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Nebula Reef",
+  "zone_number": "S13",
+  "rarity": "Rare",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/339_Galactic Manta",
+  "files": [
+   "Galactic Manta.fbx",
+   "Galactic Manta.png",
+   "Galactic Manta_Gold.png",
+   "Galactic Manta_Rainbow.png",
+   "Galactic Manta_Emission.png",
+   "Galactic Manta_Flow.png",
+   "Galactic Manta_Lum.png"
+  ],
+  "triangles": 5182,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Galactic Manta_Flow.png",
+   "brightness": "Galactic Manta_Lum.png",
+   "preview": "renders/sheet_SP2_G.png"
+  }
+ },
+ {
+  "name": "Orbit Titan Ram",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Asteroid Belt",
+  "zone_number": "S14",
+  "rarity": "Rare",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/342_Orbit Titan Ram",
+  "files": [
+   "Orbit Titan Ram.fbx",
+   "Orbit Titan Ram.png",
+   "Orbit Titan Ram_Gold.png",
+   "Orbit Titan Ram_Rainbow.png",
+   "Orbit Titan Ram_Emission.png",
+   "Orbit Titan Ram_Flow.png",
+   "Orbit Titan Ram_Lum.png"
+  ],
+  "triangles": 6742,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Orbit Titan Ram_Flow.png",
+   "brightness": "Orbit Titan Ram_Lum.png",
+   "preview": "renders/sheet_SP2_G.png"
+  }
+ },
+ {
+  "name": "Plasma Dragon",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Solar Forge",
+  "zone_number": "S15",
+  "rarity": "Rare",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/345_Plasma Dragon",
+  "files": [
+   "Plasma Dragon.fbx",
+   "Plasma Dragon.png",
+   "Plasma Dragon_Gold.png",
+   "Plasma Dragon_Rainbow.png",
+   "Plasma Dragon_Emission.png",
+   "Plasma Dragon_Flow.png",
+   "Plasma Dragon_Lum.png"
+  ],
+  "triangles": 6588,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Plasma Dragon_Flow.png",
+   "brightness": "Plasma Dragon_Lum.png",
+   "preview": "renders/sheet_SP2_H.png"
+  }
+ },
+ {
+  "name": "Glacial Wyrm",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Comet Glacier",
+  "zone_number": "S16",
+  "rarity": "Rare",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/348_Glacial Wyrm",
+  "files": [
+   "Glacial Wyrm.fbx",
+   "Glacial Wyrm.png",
+   "Glacial Wyrm_Gold.png",
+   "Glacial Wyrm_Rainbow.png",
+   "Glacial Wyrm_Emission.png",
+   "Glacial Wyrm_Flow.png",
+   "Glacial Wyrm_Lum.png"
+  ],
+  "triangles": 6214,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Glacial Wyrm_Flow.png",
+   "brightness": "Glacial Wyrm_Lum.png",
+   "preview": "renders/sheet_SP2_H.png"
+  }
+ },
+ {
+  "name": "Bioluminescent Hydra",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Alien Jungle",
+  "zone_number": "S17",
+  "rarity": "Rare",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/351_Bioluminescent Hydra",
+  "files": [
+   "Bioluminescent Hydra.fbx",
+   "Bioluminescent Hydra.png",
+   "Bioluminescent Hydra_Gold.png",
+   "Bioluminescent Hydra_Rainbow.png",
+   "Bioluminescent Hydra_Emission.png",
+   "Bioluminescent Hydra_Flow.png",
+   "Bioluminescent Hydra_Lum.png"
+  ],
+  "triangles": 5848,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Bioluminescent Hydra_Flow.png",
+   "brightness": "Bioluminescent Hydra_Lum.png",
+   "preview": "renders/sheet_SP2_I.png"
+  }
+ },
+ {
+  "name": "Void Emperor Stag",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Black Hole",
+  "zone_number": "S18",
+  "rarity": "Rare",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/354_Void Emperor Stag",
+  "files": [
+   "Void Emperor Stag.fbx",
+   "Void Emperor Stag.png",
+   "Void Emperor Stag_Gold.png",
+   "Void Emperor Stag_Rainbow.png",
+   "Void Emperor Stag_Emission.png",
+   "Void Emperor Stag_Flow.png",
+   "Void Emperor Stag_Lum.png"
+  ],
+  "triangles": 6668,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Void Emperor Stag_Flow.png",
+   "brightness": "Void Emperor Stag_Lum.png",
+   "preview": "renders/sheet_SP2_I.png"
+  }
+ },
+ {
+  "name": "Titan Mecha Griffin",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Star Station",
+  "zone_number": "S19",
+  "rarity": "Rare",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/357_Titan Mecha Griffin",
+  "files": [
+   "Titan Mecha Griffin.fbx",
+   "Titan Mecha Griffin.png",
+   "Titan Mecha Griffin_Gold.png",
+   "Titan Mecha Griffin_Rainbow.png",
+   "Titan Mecha Griffin_Emission.png",
+   "Titan Mecha Griffin_Flow.png",
+   "Titan Mecha Griffin_Lum.png"
+  ],
+  "triangles": 6148,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Titan Mecha Griffin_Flow.png",
+   "brightness": "Titan Mecha Griffin_Lum.png",
+   "preview": "renders/sheet_SP2_J.png"
+  }
+ },
+ {
+  "name": "Infinity Phoenix",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Galaxy Throne",
+  "zone_number": "S20",
+  "rarity": "Rare",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/360_Infinity Phoenix",
+  "files": [
+   "Infinity Phoenix.fbx",
+   "Infinity Phoenix.png",
+   "Infinity Phoenix_Gold.png",
+   "Infinity Phoenix_Rainbow.png",
+   "Infinity Phoenix_Emission.png",
+   "Infinity Phoenix_Flow.png",
+   "Infinity Phoenix_Lum.png"
+  ],
+  "triangles": 5950,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Infinity Phoenix_Flow.png",
+   "brightness": "Infinity Phoenix_Lum.png",
+   "preview": "renders/sheet_SP2_J.png"
+  }
+ }
+]

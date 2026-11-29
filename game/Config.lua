@@ -344,46 +344,49 @@ end
 -- v262 ROYAL EGG pets (Codex, user: own pets, bigger than normal ones): a royal pet is { z = zone it was hatched in
 -- (its income follows that zone), i = rarity, t = tier, v = 100 + royal number }. Assets Pet_R_<i>[_2].
 C.ROYAL_PETS = { -- v302 (user): every Royal Egg pet is SPECIAL; the rarer, the better (mult = x the zone's Common income)
-	{ name = "Royal Corgi", i = 5, odds = 0.39, key = "R_1", mult = 300 },
-	{ name = "Royal Wolf", i = 5, odds = 0.24, key = "R_2", mult = 400 },
-	{ name = "Royal Ram", i = 5, odds = 0.18, key = "R_3", mult = 550 },
-	{ name = "Wizard Fox", i = 5, odds = 0.12, key = "R_4", mult = 800 },
-	{ name = "Crystal Tiger", i = 5, odds = 0.065, key = "R_5", mult = 1200 },
-	{ name = "King Lion", i = 5, odds = 0.005, key = "R_5_2", secret = true, mult = 3000 },
+	{ name = "Royal Corgi", i = 5, odds = 0.39, key = "R_1", mult = 300, f = 1.25 },
+	{ name = "Royal Wolf", i = 5, odds = 0.24, key = "R_2", mult = 400, f = 1.35 },
+	{ name = "Royal Ram", i = 5, odds = 0.18, key = "R_3", mult = 550, f = 1.5 },
+	{ name = "Wizard Fox", i = 5, odds = 0.12, key = "R_4", mult = 800, f = 1.75 },
+	{ name = "Crystal Tiger", i = 5, odds = 0.065, key = "R_5", mult = 1200, f = 2 },
+	{ name = "King Lion", i = 5, odds = 0.005, key = "R_5_2", secret = true, mult = 3000, f = 2.5 },
 }
 -- v302 (user): 2 rare SPECIAL pets in every zone's normal eggs: pet { z, i = 5, t, v = 200 + k }, assets Pet_S<z>_<k>
 C.ZONE_SPECIALS = {
-	[1] = { "Sunking Lion", "Meadow Spirit Stag" },
-	[2] = { "Spore King Toad", "Mycelium Wolf" },
-	[3] = { "Candy Kaiser Bear", "Sugarglass Unicorn" },
-	[4] = { "Toy Titan Bear", "Clockwork Lion" },
-	[5] = { "Crystal Leviathan", "Prism Dolphin King" },
-	[6] = { "Pumpkin Lord Wolf", "Phantom Stag" },
-	[7] = { "Storm King Eagle", "Thunder Ram" },
-	[8] = { "Neon Overlord Tiger", "Hologram Panther" },
-	[9] = { "Sky Emperor Pegasus", "Cloud Titan Whale" },
-	[10] = { "Golden Emperor Phoenix", "Treasure Dragon" },
-	[11] = { "Cosmic Emperor Lion", "Nebula Seraph Owl" },
-	[12] = { "Lunar Sovereign Wolf", "Moonstone Golem Bear" },
-	[13] = { "Nebula Kraken King", "Starlight Leviathan" },
-	[14] = { "Asteroid Colossus Rhino", "Meteor King Drake" },
-	[15] = { "Solar Emperor Phoenix", "Forge Titan Bull" },
-	[16] = { "Comet King Mammoth", "Aurora Seraph Wolf" },
-	[17] = { "Xeno Overlord Gorilla", "Alien Queen Panther" },
-	[18] = { "Singularity Dragon", "Event Horizon Wolf" },
-	[19] = { "Omega Mecha Dragon", "Prime Robo Lion" },
-	[20] = { "Universe King Dragon", "Celestial Emperor Lion" },
+	[1] = { "Sunking Lion", "Meadow Spirit Stag", "Golden Clover Fox" },
+	[2] = { "Spore King Toad", "Mycelium Wolf", "Truffle Dragon" },
+	[3] = { "Candy Kaiser Bear", "Sugarglass Unicorn", "Lollipop Drake" },
+	[4] = { "Toy Titan Bear", "Clockwork Lion", "Windup Dragon" },
+	[5] = { "Crystal Leviathan", "Prism Dolphin King", "Coral Throne Turtle" },
+	[6] = { "Pumpkin Lord Wolf", "Phantom Stag", "Bone Dragon Lord" },
+	[7] = { "Storm King Eagle", "Thunder Ram", "Lightning Wyvern" },
+	[8] = { "Neon Overlord Tiger", "Hologram Panther", "Synthwave Dragon" },
+	[9] = { "Sky Emperor Pegasus", "Cloud Titan Whale", "Halo Griffin" },
+	[10] = { "Golden Emperor Phoenix", "Treasure Dragon", "Gilded Lion King" },
+	[11] = { "Cosmic Emperor Lion", "Nebula Seraph Owl", "Starforged Dragon" },
+	[12] = { "Lunar Sovereign Wolf", "Moonstone Golem Bear", "Eclipse Unicorn" },
+	[13] = { "Nebula Kraken King", "Starlight Leviathan", "Galactic Manta" },
+	[14] = { "Asteroid Colossus Rhino", "Meteor King Drake", "Orbit Titan Ram" },
+	[15] = { "Solar Emperor Phoenix", "Forge Titan Bull", "Plasma Dragon" },
+	[16] = { "Comet King Mammoth", "Aurora Seraph Wolf", "Glacial Wyrm" },
+	[17] = { "Xeno Overlord Gorilla", "Alien Queen Panther", "Bioluminescent Hydra" },
+	[18] = { "Singularity Dragon", "Event Horizon Wolf", "Void Emperor Stag" },
+	[19] = { "Omega Mecha Dragon", "Prime Robo Lion", "Titan Mecha Griffin" },
+	[20] = { "Universe King Dragon", "Celestial Emperor Lion", "Infinity Phoenix" },
 }
 C.SPECIAL_ODDS = 8000      -- 1 in 8000 (x egg luck, at most C.SPECIAL_MAXP) for a special instead of the rolled pet
 C.SPECIAL_MAXP = 0.03
 C.SPECIAL_SECOND = 0.3     -- of those, 30% are the 2nd (better) special
-C.SPECIAL_MULT = { 600, 1000 }
+C.SPECIAL_MULT = { 600, 1000, 1500 } -- fallback only (pets hatched before v308 have no stored income)
+-- v308 (user): store pets earn more than YOUR best normal pet (fixed at hatch, pet.inc); zone specials +15%
+C.SPECIAL_F = { 1.15, 1.15, 3 }
+C.ROYAL_ZONE_SPECIAL = 0.003 -- Royal Egg: 1 in 333 = the 3rd special of your zone (the best store pet)
 C.SPECIAL_RAR = { name = "Special", color = Color3.fromRGB(255, 70, 200), odds = 8000 }
 function C.specialOf(pet)
 	local v = pet and pet.v or 0
 	local k = v - 200
 	local list = C.ZONE_SPECIALS[pet and pet.z or 0]
-	return (k == 1 or k == 2) and list and { name = list[k], k = k, key = "S" .. pet.z .. "_" .. k, mult = C.SPECIAL_MULT[k] } or nil
+	return (k >= 1 and k <= 3) and list and list[k] and { name = list[k], k = k, key = "S" .. pet.z .. "_" .. k, mult = C.SPECIAL_MULT[k], f = C.SPECIAL_F[k] } or nil
 end
 -- rarity shown for a pet: SPECIAL for royal + zone specials (odds = 1 in N of that exact pet)
 local rarCache = {}
@@ -396,7 +399,8 @@ function C.rarOf(pet)
 	local sp = C.specialOf(pet)
 	if sp then
 		local key = "S" .. sp.k
-		rarCache[key] = rarCache[key] or { name = "Special", color = C.SPECIAL_RAR.color, odds = math.floor(C.SPECIAL_ODDS / (sp.k == 2 and C.SPECIAL_SECOND or 1 - C.SPECIAL_SECOND) + 0.5), mult = sp.mult }
+		local o = sp.k == 3 and math.floor(1 / C.ROYAL_ZONE_SPECIAL + 0.5) or math.floor(C.SPECIAL_ODDS / (sp.k == 2 and C.SPECIAL_SECOND or 1 - C.SPECIAL_SECOND) + 0.5)
+		rarCache[key] = rarCache[key] or { name = "Special", color = C.SPECIAL_RAR.color, odds = o, mult = sp.mult }
 		return rarCache[key]
 	end
 	return C.RARITY[pet.i]
@@ -435,15 +439,22 @@ end
 -- pet <-> string for the client lists: z_i_t[_v[_m]]
 function C.petStr(pet)
 	local s = pet.z .. "_" .. pet.i .. "_" .. (pet.t or 1)
+	if pet.inc then -- v308: z_i_t_v_m_inc (m = 0 when none)
+		return s .. "_" .. (pet.v or 1) .. "_" .. (pet.m or 0) .. "_" .. string.format("%.4g", pet.inc)
+	end
 	if pet.m then
 		return s .. "_" .. (pet.v or 1) .. "_" .. pet.m
 	end
 	return s .. ((pet.v or 1) > 1 and ("_" .. pet.v) or "")
 end
 function C.parsePet(k)
-	local z, i, t, v, m = string.match(k or "", "^(%d+)_(%d+)_(%d+)_?(%d*)_?(%d*)$")
+	local z, i, t, v, m, inc = string.match(k or "", "^(%d+)_(%d+)_(%d+)_(%d+)_(%d+)_([%d%.e%+%-]+)$")
+	if not z then
+		z, i, t, v, m = string.match(k or "", "^(%d+)_(%d+)_(%d+)_?(%d*)_?(%d*)$")
+	end
 	if z and C.ZONES[tonumber(z)] and C.RARITY[tonumber(i)] then
-		local pet = { z = tonumber(z), i = tonumber(i), t = tonumber(t), v = tonumber(v), m = tonumber(m) }
+		local mm = tonumber(m)
+		local pet = { z = tonumber(z), i = tonumber(i), t = tonumber(t), v = tonumber(v), m = (mm and mm > 0) and mm or nil, inc = tonumber(inc) }
 		if pet.v == 1 then
 			pet.v = nil
 		end
@@ -499,6 +510,9 @@ end
 
 -- a pet is { z = zone, i = rarity index, t = tier (1 normal, 2 gold, 3 rainbow), v = variant (nil/1, 2, 3) }
 function C.petIncome(pet)
+	if pet.inc and (C.royalOf(pet) or C.specialOf(pet)) then -- v308: income fixed at hatch (x your best normal pet)
+		return pet.inc * C.TIER[pet.t or 1].mult
+	end
 	local sm = (C.royalOf(pet) or C.specialOf(pet) or {}).mult -- v302: specials = x mult of the zone's Common pet
 	if sm then
 		return C.ZONES[pet.z].pets[1].income * sm * C.TIER[pet.t or 1].mult
@@ -512,7 +526,7 @@ end
 -- a saved / sent v is valid: variant 1..n, royal 101..106, zone special 201..202
 function C.validV(z, i, v)
 	v = math.floor(tonumber(v) or 1)
-	if (v > 100 and v <= 100 + #C.ROYAL_PETS) or v == 201 or v == 202 then
+	if (v > 100 and v <= 100 + #C.ROYAL_PETS) or (v >= 201 and v <= 203) then
 		return v
 	end
 	return math.clamp(v, 1, C.variantCount(z, i))

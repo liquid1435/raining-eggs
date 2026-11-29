@@ -712,7 +712,7 @@ local function fuse(d)
 						eq = eq or all[k2].eq
 						table.remove(all, k2)
 					end
-					local new = { z = pet.z, i = pet.i, t = pet.t + 1, v = pet.v, m = pet.m }
+					local new = { z = pet.z, i = pet.i, t = pet.t + 1, v = pet.v, m = pet.m, inc = pet.inc }
 					table.insert(all, { pet = new, eq = eq })
 					table.insert(made, new)
 					again = true
@@ -1401,7 +1401,7 @@ local function load(plr)
 				local v = C.validV(pet.z, pet.i, pet.v) -- v302: royal (101..) and zone specials (201, 202) survive a reload
 				local m = tonumber(pet.m)
 				m = m and C.MUTATIONS[m] and m or nil
-				table.insert((into == pets and #pets < C.PEN_MAX + penLv) and pets or stored, { z = pet.z, i = pet.i, t = t, v = v > 1 and v or nil, m = m, px = tonumber(pet.px), pz = tonumber(pet.pz) })
+				table.insert((into == pets and #pets < C.PEN_MAX + penLv) and pets or stored, { z = pet.z, i = pet.i, t = t, v = v > 1 and v or nil, m = m, inc = tonumber(pet.inc), px = tonumber(pet.px), pz = tonumber(pet.pz) })
 			end
 		end
 	end
@@ -1668,6 +1668,19 @@ local function spawnEgg(zoneIndex, near, forced)
 	return false
 end
 
+-- v308: the best NORMAL pet you own (no store / special pets, without its Gold/Rainbow coat): base for store pets' income
+local function bestBase(d)
+	local best = 0
+	for _, list in ipairs({ d.pets or {}, d.stored or {}, d.carry or {} }) do
+		for _, p in ipairs(list) do
+			if not C.royalOf(p) and not C.specialOf(p) then
+				best = math.max(best, C.petIncome(p) / C.TIER[p.t or 1].mult)
+			end
+		end
+	end
+	return best > 0 and best or C.ZONES[math.max(1, d.unlocked or 1)].pets[1].income
+end
+
 local function roll(luck)
 	for i = #C.RARITY, 2, -1 do
 		if math.random() < math.min(luck / C.RARITY[i].odds, 0.9) then
@@ -1747,25 +1760,38 @@ local function hatchBag(plr, only, limit)
 	end
 	d.bag = keep
 	for _, egg in ipairs(bag) do
-		local royal = egg.kind == "royal" and C.rollRoyal() or nil -- v262: the Royal Egg gives one of the 6 royal pets
+		local zoneSp = egg.kind == "royal" and math.random() < C.ROYAL_ZONE_SPECIAL -- v308: 1 in 333 = your zone's store SPECIAL
+		local royal = egg.kind == "royal" and not zoneSp and C.rollRoyal() or nil -- v262: the Royal Egg gives one of the 6 royal pets
 		local idx = royal and C.ROYAL_PETS[royal].i or egg.force or roll(egg.luck) -- v182: the welcome egg has its rarity fixed
 		-- v152: the coat (normal / Gold / Rainbow) is rolled at hatch: C.TIER_ODDS by egg kind
 		local pet = { z = egg.z, i = idx, t = math.clamp(math.floor(egg.tier or C.rollTier(egg.kind, eventKey() == "rainbow")), 1, #C.TIER) }
 		pet.v = royal and (100 + royal) or rollVariant(pet, d)
+		if zoneSp then
+			pet.i, pet.v = 5, 203
+			pet.m = C.rollMutation()
+			if pet.m then
+				say(plr, "MUTATION! " .. C.mutText(pet), "legend")
+			end
+			Notice:FireAllClients(plr.DisplayName .. " hatched the STORE SPECIAL " .. C.petDef(pet).name .. " from a Royal Egg!", "legend")
+		end
 		if royal then
 			pet.m = C.rollMutation() -- v302: Royal Egg pets can get a MUTATION (bonus for the player)
 			if pet.m then
 				say(plr, "MUTATION! " .. C.mutText(pet), "legend")
 			end
-		elseif not egg.force and math.random() < math.min((egg.luck or 1) / C.SPECIAL_ODDS, C.SPECIAL_MAXP) then
+		elseif not zoneSp and not egg.force and math.random() < math.min((egg.luck or 1) / C.SPECIAL_ODDS, C.SPECIAL_MAXP) then
 			pet.i, pet.v = 5, 200 + (math.random() < C.SPECIAL_SECOND and 2 or 1) -- v302: one of the zone's 2 SPECIAL pets
+		end
+		local spf = (C.royalOf(pet) or C.specialOf(pet) or {}).f
+		if spf then
+			pet.inc = bestBase(d) * spf -- v308 (user): store pets +25%..x3, zone specials +15% over your best normal pet
 		end
 		if royal and C.ROYAL_PETS[royal].secret then
 			Notice:FireAllClients(plr.DisplayName .. " hatched the SECRET King Lion from a Royal Egg!", "legend")
 		end
 		local def = C.petDef(pet)
 		local odds = C.rarOf(pet).odds
-		if C.specialOf(pet) then
+		if C.specialOf(pet) and not zoneSp then
 			Notice:FireAllClients(plr.DisplayName .. " hatched a SPECIAL " .. def.name .. "! (1 in " .. C.comma(odds) .. ")", "legend")
 		end
 		table.insert(d.carry, pet)

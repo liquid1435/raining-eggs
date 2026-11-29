@@ -1170,13 +1170,13 @@ function M.init(X)
 		local featT = 2 -- v276 (user): the royal pets show their coats in turn: Gold -> Rainbow -> normal
 		local function refreshFeatured()
 			local z = math.clamp(attr("Unlocked", 1), 1, #C.ZONES)
-			fsub.Text = "ALL SPECIAL pets  ·  rarer = better  ·  can get a MUTATION ⚡🍀💨🌌"
+			fsub.Text = "ALL SPECIAL  ·  beat your best pet  ·  1/333 ZONE SPECIAL x3  ·  MUTATIONS ⚡🍀💨🌌"
 			for i, s in ipairs(petSlots) do
 				local rp = C.ROYAL_PETS[i]
 				local p = rp.odds * 100
 				s.pct.Text = (p >= 10 and string.format("%.0f%%", p)) or string.format("%.1f%%", p)
 				local pet = { z = z, i = rp.i, t = featT, v = 100 + i }
-				s.inc.Text = "$" .. C.fmt(C.petIncome(pet)) .. "/s"
+				s.inc.Text = rp.f < 2 and ("+" .. math.floor((rp.f - 1) * 100 + 0.5) .. "% best") or ("x" .. rp.f .. " best") -- v308: vs your best pet
 				local key = z .. "_" .. i .. "_" .. featT
 				if s.key ~= key then
 					s.key = key
