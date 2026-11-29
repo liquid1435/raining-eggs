@@ -568,12 +568,10 @@ end)
 
 -- v302: dark rounded label pill under a corner badge (boosts + weekly event timer), returns the TextLabel
 X_pill = function(hold, text)
-	local pill = make("Frame", { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 1), Size = UDim2.fromScale(1, 26 / 92),
-		BackgroundColor3 = Color3.fromRGB(22, 20, 44), BackgroundTransparency = 0.1, ZIndex = 6 }, hold)
-	make("UICorner", { CornerRadius = UDim.new(1, 0) }, pill)
-	make("UIStroke", { Thickness = 2, Color = Color3.fromRGB(255, 255, 255), Transparency = 0.75, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, pill)
-	local t = make("TextLabel", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.86, 0.72),
-		Font = Enum.Font.FredokaOne, TextScaled = true, TextColor3 = WHITE, Text = text, ZIndex = 7 }, pill)
+	-- v314 (user): no background, just the text under the icon
+	local t = make("TextLabel", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 1), Size = UDim2.fromScale(1.1, 26 / 92),
+		Font = Enum.Font.LuckiestGuy, TextScaled = true, TextColor3 = WHITE, Text = text, ZIndex = 7 }, hold)
+	make("UIStroke", { Thickness = 2.5, Color = BLACK }, t)
 	return t
 end
 
@@ -598,10 +596,8 @@ do
 	for k, b in ipairs(BOOSTS) do
 		local hold = make("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(SW / CW, 1), LayoutOrder = -k, Visible = false, ZIndex = 5 }, col)
 		local ball = make("Frame", { BackgroundColor3 = b.col, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0), Size = UDim2.fromScale(58 / SW, 58 / SH), ZIndex = 5 }, hold)
-		make("UICorner", { CornerRadius = UDim.new(1, 0) }, ball)
-		make("UIStroke", { Thickness = 3, Color = BLACK, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, ball)
-		make("UIGradient", { Rotation = 90, Color = ColorSequence.new(b.col:Lerp(WHITE, 0.35), b.col) }, ball)
-		local ic = icon(ball, b.icon, UDim2.fromScale(0.72, 0.72), UDim2.fromScale(0.5, 0.5), Vector2.new(0.5, 0.5))
+		ball.BackgroundTransparency = 1 -- v314 (user): icon only, no round background
+		local ic = icon(ball, b.icon, UDim2.fromScale(1.05, 1.05), UDim2.fromScale(0.5, 0.5), Vector2.new(0.5, 0.5))
 		ic.ZIndex = 6
 		wobbly[ic] = nil
 		local t = X_pill(hold, b.text or "")
@@ -669,10 +665,9 @@ do
 	local btn = make("ImageButton", {
 		BackgroundColor3 = EV_COL.luck, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0), Size = UDim2.fromScale(58 / 84, 58 / 92), AutoButtonColor = true, Image = "",
 	}, holder)
-	make("UICorner", { CornerRadius = UDim.new(1, 0) }, btn)
-	make("UIStroke", { Thickness = 3, Color = BLACK, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, btn)
+	btn.BackgroundTransparency = 1 -- v314 (user): icon only, no round background
 	local bgGrad = make("UIGradient", { Rotation = 90 }, btn)
-	local ic = icon(btn, "clover", UDim2.fromScale(0.72, 0.72), UDim2.fromScale(0.5, 0.5), Vector2.new(0.5, 0.5))
+	local ic = icon(btn, "clover", UDim2.fromScale(1.05, 1.05), UDim2.fromScale(0.5, 0.5), Vector2.new(0.5, 0.5))
 	ic.ZIndex = 3
 	local timerT = X_pill(holder, "")
 	-- the bubble that opens on tap
