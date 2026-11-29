@@ -676,8 +676,9 @@ function C.cost(kind, lv)
 	return math.floor(250 * 5 ^ lv)
 end
 function C.trainPower(lv) -- speed gained every 0.25 s on the treadmill (before the rebirth bonus)
-	return math.floor(2 * 2.2 ^ lv + 0.5)
+	return math.max(1, math.floor(2 * 2.2 ^ lv * C.TREAD_GAIN + 0.5))
 end
+C.TREAD_GAIN = 0.25 -- v330 (user): rebirth bar filled too fast -> treadmill gives 4x less speed
 function C.basketMax(lv)
 	return 3 + lv
 end
