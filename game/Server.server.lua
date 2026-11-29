@@ -2202,7 +2202,7 @@ grantProduct = function(plr, d, pk)
 		Bought:FireClient(plr, pk.n .. (pk.n == 1 and " Royal Egg" or " Royal Eggs"))
 	elseif pk.kind == "speed" then
 		d.passes[pk.key] = true -- v286: owned forever, the treadmill gives x mult
-		Bought:FireClient(plr, "Treadmill x" .. pk.mult)
+		Bought:FireClient(plr, "Treadmill +x" .. pk.mult .. "  (now x" .. C.treadMult(d.passes) .. ")")
 	elseif pk.kind == "cash" then
 		local income = tonumber(plr:GetAttribute("Income")) or 0
 		local gain = math.max(pk.min, math.floor(income * pk.secs))

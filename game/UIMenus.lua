@@ -1227,7 +1227,7 @@ function M.init(X)
 			local c = card(srow, Color3.fromRGB(60, 190, 255), UDim2.fromScale(0.32, 1), UDim2.fromScale((k - 1) * 0.34, 0))
 			bigIcon(c, "bolt", UDim2.fromScale(0.5, 0.45), UDim2.fromScale(0.5, 0.3))
 			txt(c, UDim2.fromScale(0.9, 0.16), UDim2.fromScale(0.05, 0.5), 36, "x" .. pk.mult .. " TREADMILL", WHITE, nil, Enum.Font.LuckiestGuy)
-			txt(c, UDim2.fromScale(0.9, 0.08), UDim2.fromScale(0.05, 0.655), 20, "forever - buy once", WHITE)
+			txt(c, UDim2.fromScale(0.9, 0.08), UDim2.fromScale(0.05, 0.655), 20, "forever - packs add up!", WHITE) -- v314
 			local b = priceBtn(c, UDim2.fromScale(0.8, 0.2), UDim2.fromScale(0.1, 0.75), function()
 				if hasPass(pk.key) then
 					toast("You already own Treadmill x" .. pk.mult, "info")

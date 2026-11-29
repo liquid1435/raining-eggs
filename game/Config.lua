@@ -942,14 +942,14 @@ C.TUT_REWARD = 5000
 -- v296 (user picked): golden egg sinking into the earth (sink J) + golden portal appearing (portal A). Upload the mp3s, ids here.
 C.SFX_GOLD_SINK = "rbxassetid://94795963872286"
 C.SFX_GOLD_PORTAL = "rbxassetid://128499669709165"
-function C.treadMult(passes) -- best treadmill multiplier the player owns (speed packs)
-	local m = 1
+function C.treadMult(passes) -- v314 (user): the speed packs you own ADD UP (x2 + x5 + x10 = x17)
+	local m = 0
 	for _, pk in ipairs(C.SPEED_PACKS) do
 		if passes and passes[pk.key] then
-			m = math.max(m, pk.mult)
+			m = m + pk.mult
 		end
 	end
-	return m
+	return math.max(1, m)
 end -- v284: cash for finishing the introduction
 C.TUT_STEPS = 5 -- v292: tap + place the pet = one step
 C.VIP_BASKET = 5
