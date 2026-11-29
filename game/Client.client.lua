@@ -569,9 +569,15 @@ end)
 -- v302: dark rounded label pill under a corner badge (boosts + weekly event timer), returns the TextLabel
 X_pill = function(hold, text)
 	-- v314 (user): no background, just the text under the icon
-	local t = make("TextLabel", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 1), Size = UDim2.fromScale(1.1, 26 / 92),
-		Font = Enum.Font.LuckiestGuy, TextScaled = true, TextColor3 = WHITE, Text = text, ZIndex = 7 }, hold)
-	make("UIStroke", { Thickness = 2.5, Color = BLACK }, t)
+	-- v318 (user: all equal): fixed text size from the slot width (TextScaled made short texts bigger than long ones)
+	local t = make("TextLabel", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 1), Size = UDim2.fromScale(1.15, 26 / 92),
+		Font = Enum.Font.LuckiestGuy, TextScaled = false, TextSize = 14, TextColor3 = WHITE, Text = text, ZIndex = 7 }, hold)
+	make("UIStroke", { Thickness = 2, Color = BLACK }, t)
+	local function fit()
+		t.TextSize = math.max(9, math.floor(hold.AbsoluteSize.X * 0.155))
+	end
+	hold:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
+	fit()
 	return t
 end
 
@@ -585,7 +591,7 @@ do
 	}
 	-- v298 (user): side by side, going to the LEFT of the weekly event button (same row)
 	-- v302 (user: labels overlapped): every badge is the same 84x92 slot (ball + dark label pill), 14 px apart
-	local SW, SH, GAP = 84, 92, 14
+	local SW, SH, GAP = 96, 92, 10 -- v318: wider equal slots
 	local CW = 3 * SW + 2 * GAP
 	local col = make("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 1), Position = UDim2.fromScale(1 - (24 + SW + GAP) / 1920, 1 - 24 / 1080),
 		Size = UDim2.fromScale(CW / 1920, SH / 1080), ZIndex = 5 }, gui)
@@ -659,11 +665,11 @@ do
 	local EV_COL = { luck = Color3.fromRGB(60, 200, 90), gold = Color3.fromRGB(255, 190, 40), cash = Color3.fromRGB(40, 190, 120),
 		rainbow = Color3.fromRGB(230, 80, 200), storm = Color3.fromRGB(140, 90, 240) }
 	local holder = make("Frame", {
-		BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 1), Position = UDim2.fromScale(1 - 24 / 1920, 1 - 24 / 1080), Size = UDim2.fromScale(84 / 1920, 92 / 1080), -- v178: bottom-right corner; v302 same slot as the boosts
+		BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 1), Position = UDim2.fromScale(1 - 24 / 1920, 1 - 24 / 1080), Size = UDim2.fromScale(96 / 1920, 92 / 1080), -- v178: bottom-right corner; v318 same slot as the boosts
 	}, gui)
-	make("UIAspectRatioConstraint", { AspectRatio = 84 / 92 }, holder)
+	make("UIAspectRatioConstraint", { AspectRatio = 96 / 92 }, holder)
 	local btn = make("ImageButton", {
-		BackgroundColor3 = EV_COL.luck, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0), Size = UDim2.fromScale(58 / 84, 58 / 92), AutoButtonColor = true, Image = "",
+		BackgroundColor3 = EV_COL.luck, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0), Size = UDim2.fromScale(58 / 96, 58 / 92), AutoButtonColor = true, Image = "",
 	}, holder)
 	btn.BackgroundTransparency = 1 -- v314 (user): icon only, no round background
 	local bgGrad = make("UIGradient", { Rotation = 90 }, btn)
