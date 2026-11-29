@@ -3116,7 +3116,9 @@ local function drawShow(sh, dt)
 	if sh.T_POP > prev and sh.T_POP <= t then
 		sfx("egg_crack", 1, 0.75)
 		hfx("burst", 1)
-		task.delay(0.4 * sh.k, hfx, "reveal", 0.8)
+		if not (sh.job and sh.job.kind == "royal") then -- v320 (user): no winning sound when a Royal Egg opens
+			task.delay(0.4 * sh.k, hfx, "reveal", 0.8)
+		end
 		task.delay(0.15 * sh.k, petSound, C.petDef(sh.pet).kind, nil, 0.6)
 		if UI.confetti and R >= 4 then
 			task.delay(0.35 * sh.k, UI.confetti, R >= 5 and 90 or 45, R >= 5 and WARM or RCOL[4])

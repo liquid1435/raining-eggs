@@ -1770,14 +1770,14 @@ local function hatchBag(plr, only, limit)
 			pet.i, pet.v = 5, 203
 			pet.m = C.rollMutation()
 			if pet.m then
-				say(plr, "MUTATION! " .. C.mutText(pet), "legend")
+				say(plr, "MUTATION! " .. C.mutText(pet), "good") -- v320: no win sound
 			end
 			Notice:FireAllClients(plr.DisplayName .. " hatched the STORE SPECIAL " .. C.petDef(pet).name .. " from a Royal Egg!", "legend")
 		end
 		if royal then
 			pet.m = C.rollMutation() -- v302: Royal Egg pets can get a MUTATION (bonus for the player)
 			if pet.m then
-				say(plr, "MUTATION! " .. C.mutText(pet), "legend")
+				say(plr, "MUTATION! " .. C.mutText(pet), "good") -- v320: no win sound
 			end
 		elseif not zoneSp and not egg.force and math.random() < math.min((egg.luck or 1) / C.SPECIAL_ODDS, C.SPECIAL_MAXP) then
 			pet.i, pet.v = 5, 200 + (math.random() < C.SPECIAL_SECOND and 2 or 1) -- v302: one of the zone's 2 SPECIAL pets
