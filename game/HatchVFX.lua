@@ -308,7 +308,7 @@ function M.play(job, d)
 		end
 	end
 	local done = false
-	local conn = RunService.RenderStepped:Connect(function(dt)
+	local conn = (_G.PERF_ON or function(sg, _, fn) return sg:Connect(fn) end)(RunService.RenderStepped, "HatchV:311", function(dt)
 		local ok, err = pcall(function()
 			-- hit-stop: time almost stops for a moment right at the pop
 			local adv = math.min(dt, 0.1) * speed / k

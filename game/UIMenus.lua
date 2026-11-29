@@ -669,7 +669,7 @@ function M.init(X)
 		cam.CFrame = CFrame.lookAt(Vector3.new(0, h * 0.25, -h * 2.2), Vector3.new())
 		table.insert(spinning, { p = p, rot = rot, t = math.random() * 6 })
 	end
-	RunService.RenderStepped:Connect(function(dt)
+	(_G.PERF_ON or function(sg, _, fn) return sg:Connect(fn) end)(RunService.RenderStepped, "UIMenu:672", function(dt)
 		if not eggsPanel.frame.Visible then
 			return
 		end
@@ -1138,7 +1138,7 @@ function M.init(X)
 			local h = math.max(eggPart.Size.X, eggPart.Size.Y, eggPart.Size.Z)
 			eggCam.CFrame = CFrame.lookAt(Vector3.new(0, h * 0.2, -h * 2.3), Vector3.new())
 		end
-		RunService.RenderStepped:Connect(function()
+		(_G.PERF_ON or function(sg, _, fn) return sg:Connect(fn) end)(RunService.RenderStepped, "UIMenu:1141", function()
 			if eggPart and sf.Visible then
 				local t = os.clock()
 				eggPart.CFrame = CFrame.new(0, math.sin(t * 2) * 0.1, 0) * CFrame.Angles(0, t * 0.8, 0) * eggRot
@@ -1292,7 +1292,7 @@ function M.init(X)
 			end)
 		end
 
-		RunService.RenderStepped:Connect(function()
+		(_G.PERF_ON or function(sg, _, fn) return sg:Connect(fn) end)(RunService.RenderStepped, "UIMenu:1295", function()
 			if not sf.Visible then
 				return
 			end

@@ -9,6 +9,49 @@ local Debris = game:GetService("Debris")
 local SoundService = game:GetService("SoundService")
 local Lighting = game:GetService("Lighting")
 local C = require(RS:WaitForChild("Config"))
+-- v324 PERF METER (Studio only): every frame handler is timed; every 5 s the Output shows the 6 most expensive ones
+-- as "[perf] <name> <ms per frame>". _G.PERF_ON(signal, name, fn) replaces signal:Connect(fn).
+do
+	local RunS = game:GetService("RunService")
+	local acc, frames, last = {}, 0, os.clock()
+	local studio = RunS:IsStudio()
+	_G.PERF_ON = function(signal, name, fn)
+		if not studio then
+			return signal:Connect(fn)
+		end
+		return signal:Connect(function(...)
+			local t0 = os.clock()
+			fn(...)
+			acc[name] = (acc[name] or 0) + (os.clock() - t0)
+		end)
+	end
+	_G.PERF_ADD = function(name, secs)
+		if studio then
+			acc[name] = (acc[name] or 0) + secs
+		end
+	end
+	if studio then
+		RunS.RenderStepped:Connect(function()
+			frames = frames + 1
+			local now = os.clock()
+			if now - last >= 5 then
+				local list = {}
+				for k, v in pairs(acc) do
+					table.insert(list, { k, v / frames * 1000 })
+				end
+				table.sort(list, function(a, b)
+					return a[2] > b[2]
+				end)
+				local out = {}
+				for i = 1, math.min(6, #list) do
+					table.insert(out, string.format("%s %.2fms", list[i][1], list[i][2]))
+				end
+				print(string.format("[perf] fps %d | ", math.floor(frames / (now - last) + 0.5)) .. table.concat(out, " | "))
+				acc, frames, last = {}, 0, now
+			end
+		end)
+	end
+end
 do -- v322 (user: no lag on phone): C.LOW = touch device without keyboard -> fewer particles, pets animated less far
 	local U = game:GetService("UserInputService")
 	C.LOW = U.TouchEnabled and not U.KeyboardEnabled
@@ -638,7 +681,7 @@ end
 do
 	local CO = C.COSMIC
 	local lastZ = nil
-	RunService.Heartbeat:Connect(function()
+	_G.PERF_ON(RunService.Heartbeat, "Client:641", function()
 		local ch = plr.Character
 		local hrp = ch and ch:FindFirstChild("HumanoidRootPart")
 		if not hrp then
@@ -818,7 +861,7 @@ hint:GetPropertyChangedSignal("Text"):Connect(function()
 end)
 
 -- lively HUD: icons rock a little
-RunService.RenderStepped:Connect(function()
+_G.PERF_ON(RunService.RenderStepped, "Client:821", function()
 	local t = os.clock()
 	for i, ph in pairs(wobbly) do
 		if i.Parent then
@@ -2002,7 +2045,7 @@ UI.panel, UI.ink, UI.bar, UI.setBar, UI.bigButton, UI.outline, UI.rays, UI.circl
 UI.DARK, UI.SOFT, UI.GREY, UI.GOLD, UI.PINK, UI.CREAM = DARK, SOFT, GREY, GOLD, PINK, CREAM
 
 -- the ray fans turn
-RunService.RenderStepped:Connect(function(dt)
+_G.PERF_ON(RunService.RenderStepped, "Client:2005", function(dt)
 	for r, speed in pairs(spinners) do
 		if r.Parent then
 			if r.Visible then
@@ -3562,7 +3605,7 @@ EggGone.OnClientEvent:Connect(function(id, userId, kind)
 end)
 
 local lastFull = 0
-RunService.RenderStepped:Connect(function()
+_G.PERF_ON(RunService.RenderStepped, "Client:3565", function()
 	local now = os.clock()
 	local char = plr.Character
 	local hrp = char and char:FindFirstChild("HumanoidRootPart")
@@ -3772,7 +3815,7 @@ CS:GetInstanceAddedSignal("TreadShow"):Connect(function(m)
 end)
 CS:GetInstanceRemovedSignal("TreadShow"):Connect(removeShow)
 
-RunService.RenderStepped:Connect(function()
+_G.PERF_ON(RunService.RenderStepped, "Client:3775", function()
 	local now = os.clock()
 	local cam = workspace.CurrentCamera
 	if not cam then
@@ -3989,7 +4032,7 @@ plr.CharacterAdded:Connect(function()
 	lockGui.Enabled = false
 end)
 
-RunService.Heartbeat:Connect(function(dt)
+_G.PERF_ON(RunService.Heartbeat, "Client:3992", function(dt)
 	local ch, hrp, hum = charParts()
 	if not ch then
 		return
@@ -4059,7 +4102,7 @@ task.spawn(function()
 		return
 	end
 	local turn = 0
-	RunService.RenderStepped:Connect(function(dt)
+	_G.PERF_ON(RunService.RenderStepped, "Client:4062", function(dt)
 		turn = turn + dt * 0.7
 		for _, b in ipairs(blades) do
 			b.part.CFrame = b.cf * CFrame.Angles(0, 0, turn)
@@ -4080,7 +4123,7 @@ task.spawn(function()
 		return
 	end
 	local t = 0
-	RunService.Heartbeat:Connect(function(dt)
+	_G.PERF_ON(RunService.Heartbeat, "Client:4083", function(dt)
 		t = t + dt
 		for _, g in ipairs(ghosts) do
 			g.part.CFrame = g.cf * CFrame.new(0, math.sin(t * 1.3 + g.phase) * 1.6, 0) * CFrame.Angles(0, math.sin(t * 0.5 + g.phase) * 0.5, 0)
@@ -4095,7 +4138,7 @@ task.spawn(function()
 		if d.Name == "Hologram" and d:IsA("BasePart") then
 			local cf = d.CFrame
 			local t = 0
-			RunService.Heartbeat:Connect(function(dt)
+			_G.PERF_ON(RunService.Heartbeat, "Client:4098", function(dt)
 				t = t + dt
 				d.CFrame = cf * CFrame.new(0, math.sin(t * 1.1) * 1.2, 0) * CFrame.Angles(0, t * 0.8, 0)
 			end)
@@ -4493,7 +4536,7 @@ task.spawn(function()
 			t0 = os.clock()
 		end
 		nextPet()
-		previewConn = RunService.RenderStepped:Connect(function()
+		previewConn = _G.PERF_ON(RunService.RenderStepped, "Client:4496", function()
 			local t = os.clock() - t0
 			if t > 2 then
 				nextPet()
@@ -4524,7 +4567,7 @@ task.spawn(function()
 		local t0 = os.clock()
 		cam.CameraType = Enum.CameraType.Scriptable
 		local conn
-		conn = RunService.RenderStepped:Connect(function()
+		conn = _G.PERF_ON(RunService.RenderStepped, "Client:4527", function()
 			local t = os.clock() - t0
 			if t > 34 then
 				conn:Disconnect()
@@ -4576,7 +4619,7 @@ task.spawn(function()
 				Font = Enum.Font.FredokaOne, TextScaled = true, Text = "", TextColor3 = Color3.fromRGB(38, 42, 120),
 			}, pill)
 			ind = { holder = holder, arrow = arrow, dist = dist, pos = p }
-			RunService.RenderStepped:Connect(function()
+			_G.PERF_ON(RunService.RenderStepped, "Client:4579", function()
 				if not ind.holder.Visible or not ind.pos then
 					return
 				end
@@ -4662,7 +4705,7 @@ task.spawn(function()
 		elseif cue == "claim" and egg then
 			stopClaim()
 			local who, t0 = charOf(a), b
-			claimConn = RunService.RenderStepped:Connect(function()
+			claimConn = _G.PERF_ON(RunService.RenderStepped, "Client:4665", function()
 				local p = (workspace:GetServerTimeNow() - t0) / C.BIGEGG_CLAIM
 				pcall(VFX.PlayClaimProgress, egg, math.clamp(p, 0, 1), who)
 			end)
@@ -5431,7 +5474,7 @@ task.spawn(function()
 	end
 	local TURN = CFrame.Angles(0, math.pi, 0) -- the meshes are placed turned 180 degrees (see mpart in gen_map.py)
 	local t = 0
-	RunS.Heartbeat:Connect(function(dt)
+	_G.PERF_ON(RunS.Heartbeat, "Client:5434", function(dt)
 		t = t + dt
 		local hrp = plr.Character and plr.Character:FindFirstChild("HumanoidRootPart")
 		local near = hrp and math.abs(hrp.Position.Z - cz) < 420 and hrp.Position.Y < 300
@@ -5716,7 +5759,7 @@ do
 		Name = "PlaceRing", Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false,
 		Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.15, 7, 7), Material = Enum.Material.Neon, Transparency = 0.35,
 	}, nil)
-	RunService.RenderStepped:Connect(function()
+	_G.PERF_ON(RunService.RenderStepped, "Client:5719", function()
 		for k, sl in ipairs(slots) do
 			local on = sel == k
 			sl.stroke.Color = on and Color3.fromRGB(120, 255, 120) or BLACK -- v224 (user): black rims, not the rarity colours
@@ -5867,7 +5910,7 @@ do
 			toggleTool()
 		end
 	end)
-	RunService.Heartbeat:Connect(function()
+	_G.PERF_ON(RunService.Heartbeat, "Client:5870", function()
 		local t, held = myTool()
 		wBtn.Visible = t ~= nil
 		wStroke.Color = held and Color3.fromRGB(120, 255, 120) or Color3.fromRGB(255, 170, 60)
@@ -6004,7 +6047,7 @@ do
 	make("UIStroke", { Thickness = 2, Color = BLACK }, stepT)
 	local pillSize, hintPos, hintSize = hintPill.Size, hint.Position, hint.Size
 	local shownStep, wasOn = -1, false
-	RunService.RenderStepped:Connect(function()
+	_G.PERF_ON(RunService.RenderStepped, "Client:6007", function()
 		local T = attr("Tut", 99)
 		local on = T >= 1 and T < 99
 		if on ~= wasOn then -- taller pill with the text up while the introduction runs
@@ -6028,7 +6071,7 @@ do
 			Action:FireServer("tut", n)
 		end
 	end
-	RunService.RenderStepped:Connect(function()
+	_G.PERF_ON(RunService.RenderStepped, "Client:6031", function()
 		local T = math.max(attr("Tut", 99), sent)
 		if T <= 0 or T >= 99 then
 			hide()

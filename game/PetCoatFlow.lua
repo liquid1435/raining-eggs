@@ -6,7 +6,7 @@ local Coat = {}
 -- v220 (user: wants the original flowing coat back, but not blurry): the coat is painted into a small image (atlas size,
 -- cheap) and then drawn x4 bigger with Pixelated sampling into the image the pet wears, so every voxel stays one crisp
 -- colour (the 256 px image used to be smoothed by Roblox into blurry smears). Falls back to x2 / x1 if memory is short.
-Coat.LIVE = true
+Coat.LIVE = false -- v324 (user: lag near the pen): no per-pixel coat images; the colour runs over the parts instead (cheap)
 local UPSCALE = { 4, 2, 1 } -- v286 (user: blurry rainbow): back to x4, the repaint budget keeps the lag low
 local _old_upscale = { 2, 1 } -- v252 (user: lag near pets): x2 is still crisp and a quarter of the work of x4
 local models, groups, palettes = {}, {}, {}
@@ -331,7 +331,15 @@ function Coat.apply(model, petName, tier)
 	table.insert(s.connections,model.AncestryChanged:Connect(function(_,parent)
 		if parent == nil then Coat.clear(model) end
 	end))
-	if not heartbeat then heartbeat = RunService.Heartbeat:Connect(tickCoats) end
+	if not heartbeat then
+		heartbeat = RunService.Heartbeat:Connect(function()
+			local t0 = os.clock()
+			tickCoats()
+			if _G.PERF_ADD then
+				_G.PERF_ADD("CoatFlow", os.clock() - t0)
+			end
+		end)
+	end
 end
 
 -- v192: numbers for the Output check (live pets, groups with a flowing image, groups that failed to make one)
