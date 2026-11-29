@@ -567,7 +567,7 @@ stormBanner:GetPropertyChangedSignal("Visible"):Connect(function()
 end)
 
 -- v302: dark rounded label pill under a corner badge (boosts + weekly event timer), returns the TextLabel
-local function X_pill(hold, text)
+X_pill = function(hold, text)
 	local pill = make("Frame", { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 1), Size = UDim2.fromScale(1, 26 / 92),
 		BackgroundColor3 = Color3.fromRGB(22, 20, 44), BackgroundTransparency = 0.1, ZIndex = 6 }, hold)
 	make("UICorner", { CornerRadius = UDim.new(1, 0) }, pill)
@@ -1252,6 +1252,45 @@ for z = 1, NZ do
 	end)
 end
 
+-- v302 (user): SPECIAL PETS tab at the end of the zone list (the 40 zone specials, ??? until found)
+local SI = { SPC = C.SPECIAL_RAR.color, cards = {}, found = {} } -- v302: one local for the SPECIAL page
+do
+	local b = make("TextButton", { BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Size = UDim2.new(1, 0, 0, 40), LayoutOrder = NZ + 1, ZIndex = 2 }, tabList)
+	make("UIAspectRatioConstraint", { AspectRatio = 4.3, DominantAxis = Enum.DominantAxis.Width }, b)
+	local holder, faceF = lip(b, SI.SPC, UDim2.fromScale(1, 0.86), UDim2.fromScale(0, 0), nil, 0.35)
+	local name = title(faceF, UDim2.fromScale(0.62, 0.62), UDim2.fromScale(0.07, 0.17), 30, "SPECIAL")
+	name.TextXAlignment = Enum.TextXAlignment.Left
+	name.ZIndex = 2
+	local count = title(faceF, UDim2.fromScale(0.28, 0.55), UDim2.fromScale(0.67, 0.2), 26, "0/40")
+	count.TextXAlignment = Enum.TextXAlignment.Right
+	count.ZIndex = 2
+	pressable(b)
+	tabs.S = { face = faceF, lip = holder:FindFirstChild("Lip"), count = count }
+	b.Activated:Connect(function()
+		selZone = "S"
+		refreshIndex()
+	end)
+end
+-- v302 (user: the last zones / world 2 could not be reached): canvas sized from the list itself (AutomaticCanvasSize
+-- misses the aspect-ratio tabs), wide visible scroll bar (the v266 fix, lost when the menus were restored in v272)
+do
+	local lay = tabList:FindFirstChildOfClass("UIListLayout")
+	tabList.AutomaticCanvasSize = Enum.AutomaticSize.None
+	tabList.ScrollingEnabled = true
+	tabList.ScrollBarThickness = 10
+	tabList.ScrollBarImageColor3 = Color3.fromRGB(190, 140, 255)
+	local function canvas()
+		tabList.CanvasSize = UDim2.fromOffset(0, lay.AbsoluteContentSize.Y + 16)
+	end
+	lay:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(canvas)
+	canvas()
+	for _, b in ipairs(tabList:GetChildren()) do
+		if b:IsA("GuiButton") then
+			b.Selectable = false
+		end
+	end
+end
+
 local zoneTitle = ink(ii, UDim2.fromScale(0.64, 0.08), UDim2.fromScale(0.32, 0.17), 44, "", DARK, Enum.Font.LuckiestGuy)
 local indexInfo = ink(ii, UDim2.fromScale(0.64, 0.08), UDim2.fromScale(0.32, 0.87), 30, "Tap a pet to see it", SOFT, nil, Enum.TextXAlignment.Center)
 local cards = {}
@@ -1282,8 +1321,57 @@ for i = 1, NR do
 	end)
 end
 
+-- the SPECIAL page: a scrolling grid of 40 cards (2 per zone)
+SI.grid = make("ScrollingFrame", {
+	Visible = false, BackgroundTransparency = 1, BorderSizePixel = 0, Size = UDim2.fromScale(0.655, 0.59), Position = UDim2.fromScale(0.32, 0.27),
+	ScrollBarThickness = 10, ScrollBarImageColor3 = Color3.fromRGB(255, 120, 220), CanvasSize = UDim2.new(), ScrollingDirection = Enum.ScrollingDirection.Y, ZIndex = 2,
+}, ii)
+SI.lay = make("UIGridLayout", { CellSize = UDim2.fromScale(0.185, 0.47), CellPadding = UDim2.fromScale(0.012, 0.025), SortOrder = Enum.SortOrder.LayoutOrder }, SI.grid)
+make("UIPadding", { PaddingTop = UDim.new(0, 4), PaddingLeft = UDim.new(0, 4), PaddingRight = UDim.new(0, 14) }, SI.grid)
+SI.lay:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+	SI.grid.CanvasSize = UDim2.fromOffset(0, SI.lay.AbsoluteContentSize.Y + 12)
+end)
+for z = 1, NZ do
+	for k = 1, 2 do
+		local pet = { z = z, i = 5, t = 1, v = 200 + k }
+		local card = make("TextButton", { AutoButtonColor = false, Text = "", LayoutOrder = z * 2 + k, ZIndex = 2 }, SI.grid)
+		face(card, GREY, 0.14)
+		local nameL = title(card, UDim2.fromScale(0.9, 0.12), UDim2.fromScale(0.05, 0.04), 22, "???")
+		nameL.ZIndex = 3
+		local q = title(card, UDim2.fromScale(0.6, 0.36), UDim2.fromScale(0.2, 0.22), 90, "???")
+		q.TextColor3 = Color3.fromRGB(150, 152, 168)
+		q:FindFirstChildOfClass("UIStroke").Transparency = 1
+		q.ZIndex = 3
+		local zl = title(card, UDim2.fromScale(0.9, 0.1), UDim2.fromScale(0.05, 0.72), 20, (C.ZONES[z].name):upper())
+		zl.Font = Enum.Font.FredokaOne
+		zl.ZIndex = 3
+		local oddsL = title(card, UDim2.fromScale(0.86, 0.09), UDim2.fromScale(0.07, 0.85), 18, "1 in " .. C.comma(C.rarOf(pet).odds))
+		oddsL.Font = Enum.Font.FredokaOne
+		oddsL.ZIndex = 3
+		pressable(card)
+		local key = "S" .. z .. "_" .. k
+		SI.cards[key] = { frame = card, name = nameL, q = q, view = nil, pet = pet, shown = nil }
+		card.Activated:Connect(function()
+			local sp = C.specialOf(pet)
+			if SI.found[key] then
+				indexInfo.Text = sp.name .. "  -  SPECIAL  -  1 in " .. C.comma(C.rarOf(pet).odds) .. "  -  $" .. C.fmt(C.petIncome(pet)) .. "/s"
+			else
+				indexInfo.Text = "???  -  SPECIAL  -  1 in " .. C.comma(C.rarOf(pet).odds) .. "  -  falls in " .. C.ZONES[z].name
+			end
+		end)
+	end
+end
+
 refreshIndex = function()
 	found = {}
+	SI.found = {}
+	local nS = 0
+	for _, key in ipairs(string.split(attr("Index", ""), ",")) do
+		if SI.cards[key] and not SI.found[key] then
+			SI.found[key] = true
+			nS = nS + 1
+		end
+	end
 	local n = 0
 	for _, key in ipairs(string.split(attr("Index", ""), ",")) do
 		local z, i = string.match(key, "^(%d+)_(%d+)$")
@@ -1310,6 +1398,40 @@ refreshIndex = function()
 		tint(t.face, col)
 		t.lip.BackgroundColor3 = darker(col, 0.45)
 		t.count.TextColor3 = (c == NR) and YELLOW or WHITE
+	end
+	do
+		local t = tabs.S
+		t.count.Text = nS .. "/40"
+		local col = (selZone == "S") and TAB_ON or SI.SPC
+		tint(t.face, col)
+		t.lip.BackgroundColor3 = darker(col, 0.45)
+		t.count.TextColor3 = (nS == 40) and YELLOW or WHITE
+	end
+	local special = selZone == "S"
+	SI.grid.Visible = special
+	for i = 1, NR do
+		cards[i].frame.Visible = not special
+	end
+	if special then
+		zoneTitle.Text = "SPECIAL PETS"
+		for key, cd in pairs(SI.cards) do
+			local has = SI.found[key] == true
+			if cd.shown ~= has then
+				cd.shown = has
+				if cd.view then
+					cd.view:Destroy()
+					cd.view = nil
+				end
+				tint(cd.frame, has and SI.SPC or GREY)
+				cd.q.Visible = not has
+				cd.name.Text = has and C.specialOf(cd.pet).name or "???"
+				if has then
+					cd.view = petView(cd.frame, cd.pet, UDim2.fromScale(1, 0.56), UDim2.fromScale(0, 0.14))
+					cd.view.ZIndex = 3
+				end
+			end
+		end
+		return
 	end
 	zoneTitle.Text = C.ZONES[selZone].name:upper()
 	for i = 1, NR do
