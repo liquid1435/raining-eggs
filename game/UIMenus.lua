@@ -1168,7 +1168,7 @@ function M.init(X)
 		local featT = 2 -- v276 (user): the royal pets show their coats in turn: Gold -> Rainbow -> normal
 		local function refreshFeatured()
 			local z = math.clamp(attr("Unlocked", 1), 1, #C.ZONES)
-			fsub.Text = "EXCLUSIVE pets  ·  x" .. C.ROYAL_MULT .. " income  ·  always GOLD or RAINBOW"
+			fsub.Text = "EXCLUSIVE pets  ·  x" .. C.ROYAL_MULT .. " income  ·  can be GOLD or RAINBOW"
 			for i, s in ipairs(petSlots) do
 				local rp = C.ROYAL_PETS[i]
 				local p = rp.odds * 100

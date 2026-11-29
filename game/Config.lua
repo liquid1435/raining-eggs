@@ -798,7 +798,7 @@ end -- v284: cash for finishing the introduction
 C.TUT_STEPS = 5 -- v292: tap + place the pet = one step
 C.VIP_BASKET = 5
 -- v256 SHOP like Steal an Egg (user video): Robux products (developer products; id 0 = not created yet -> "coming soon").
--- ROYAL EGG: hatches a pet of your best zone with big luck, always Gold or Rainbow (kind "royal", violet egg)
+-- ROYAL EGG: hatches a pet of your best zone with big luck, coat odds like a normal egg (v300) (kind "royal", violet egg)
 C.ROYAL_LUCK = 10
 C.ROYAL_PACKS = {
 	{ key = "royal1", id = 0, n = 1, robux = 49 },
@@ -1050,7 +1050,7 @@ C.EVENT_RAINBOW = 2       -- RAINBOW WEEK: Rainbow chance x this
 C.TIER_ODDS = {
 	normal = { 0.7, 0.2, 0.1 },
 	golden = { 0, 0.8, 0.2 },
-	royal = { 0, 0.7, 0.3 }, -- v256: the Robux ROYAL EGG
+	royal = { 0.7, 0.2, 0.1 }, -- v300 (user): the Robux ROYAL EGG rolls coats like a normal egg
 	secret = { 0, 0.8, 0.2 }, -- v244: the SECRET (big) egg hatches as itself, same coats as a golden egg
 }
 function C.rollTier(kind, rainbowWeek)
