@@ -946,7 +946,7 @@ C.ROYAL_PACKS = {
 	{ key = "royal1", id = 0, n = 1, robux = 49 },
 	{ key = "royal3", id = 0, n = 3, robux = 129 },
 	{ key = "royal10", id = 0, n = 10, robux = 399 },
-	{ key = "royal50", id = 0, n = 50, robux = 1499, old = 2450 },
+	{ key = "royal25", id = 0, n = 25, robux = 999, old = 1225 }, -- v304 (user): replaces the 50-egg pack, last offer
 }
 -- SPEED packs: your speed x N (speed is on a log scale, so x10 is a big but fair jump)
 C.SPEED_PACKS = {
@@ -1149,7 +1149,9 @@ for _, list in ipairs({ C.ROYAL_PACKS, C.SPEED_PACKS, C.CASH_PACKS }) do
 		C.PRODUCTS[pk.key] = pk
 	end
 end
-C.ROYAL_PACKS[1].kind, C.ROYAL_PACKS[2].kind, C.ROYAL_PACKS[3].kind, C.ROYAL_PACKS[4].kind = "royal", "royal", "royal", "royal"
+for _, pk in ipairs(C.ROYAL_PACKS) do
+	pk.kind = "royal"
+end
 for _, pk in ipairs(C.SPEED_PACKS) do
 	pk.kind = "speed"
 end

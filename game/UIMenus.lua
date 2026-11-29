@@ -1156,9 +1156,11 @@ function M.init(X)
 		end
 		local royalBtns = {}
 		for k, pk in ipairs(C.ROYAL_PACKS) do
-			local x = 0.235 + (k - 1) * 0.19
-			txt(fc, UDim2.fromScale(0.17, 0.07), UDim2.fromScale(x, 0.79), 24, pk.n .. (pk.n == 1 and " Egg" or " Eggs"), WHITE)
-			local b = priceBtn(fc, UDim2.fromScale(0.17, 0.12), UDim2.fromScale(x, 0.865), function()
+			local np = #C.ROYAL_PACKS -- v304: 5 packs share the row
+			local w = 0.745 / np - 0.012
+			local x = 0.235 + (k - 1) * (0.745 / np)
+			txt(fc, UDim2.fromScale(w, 0.07), UDim2.fromScale(x, 0.79), 24, pk.n .. (pk.n == 1 and " Egg" or " Eggs"), WHITE)
+			local b = priceBtn(fc, UDim2.fromScale(w, 0.12), UDim2.fromScale(x, 0.865), function()
 				buyProduct(pk, "Royal Egg")
 			end)
 			b.label.Text = RBX .. " " .. C.comma(pk.robux) .. (pk.old and ("  <font color='#ff6b6b'><s>" .. C.comma(pk.old) .. "</s></font>") or "")
