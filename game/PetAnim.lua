@@ -113,6 +113,9 @@ end
 
 local function keyOf(pet) -- v153: variants 2/3 = <z>_<i>_<v>
 	local v = pet.v or 1
+	if v > 200 then -- v302 zone SPECIAL pets: S<z>_<k>
+		return "S" .. pet.z .. "_" .. (v - 200)
+	end
 	if v > 100 then -- v262 royal pets: R_<i>, King Lion R_5_2
 		return v == 106 and "R_5_2" or ("R_" .. (v - 100))
 	end

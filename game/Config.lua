@@ -50,7 +50,7 @@ C.STORM_EGG_LINGER = 5  -- seconds the storm egg waits on the ground
 C.INDEX_BONUS = 0.1     -- cash per completed zone
 C.REBIRTH_BONUS = 0.5   -- cash and training per rebirth
 -- v286 (user): every rebirth costs SPEED (like the zones: small first, then more and more); x4 each step
-C.REBIRTH_SPEED = { 1e4, 4e4, 1.6e5, 6.4e5, 2.6e6, 1e7, 4e7, 1.6e8, 6.5e8, 2.6e9, 1e10, 4e10, 1.7e11, 6.7e11, 2.7e12, 1e13, 4.3e13, 1.7e14, 7e14, 2.8e15 }
+C.REBIRTH_SPEED = { 1e4, 1e5, 8e5, 6.4e6, 5.1e7, 4.1e8, 3.3e9, 2.6e10, 2.1e11, 1.7e12, 1.3e13, 1.1e14, 8.6e14, 6.9e15, 5.5e16, 4.4e17, 3.5e18, 2.8e19, 2.3e20, 1.8e21 } -- v302 (user): 1st rebirth quick, then x10, then x8 per rebirth (was x4)
 C.REBIRTH_PRICE = { 1e13, 6e13, 3.8e14, 2.6e15, 1.8e16, 1.4e17, 1.1e18, 9.5e18, 8.6e19, 8.2e20, 8.3e21, 8.9e22, 1e24, 1.2e25, 1.6e26, 2.1e27, 1e28, 4e28, 1.5e29, 6e29 } -- v244 (user): 20 rebirths, cash price from small to big, each takes longer (tools/sim_economy.py)
 C.REBIRTH_SPEED_SCALE = 1e13 -- v148 balance: first rebirth after ~3 h of play (the faster early treadmill needed a bigger scale; was 1e6)
 
@@ -343,14 +343,115 @@ end
 -- the definition of a pet (its variant when it has one)
 -- v262 ROYAL EGG pets (Codex, user: own pets, bigger than normal ones): a royal pet is { z = zone it was hatched in
 -- (its income follows that zone), i = rarity, t = tier, v = 100 + royal number }. Assets Pet_R_<i>[_2].
-C.ROYAL_PETS = {
-	{ name = "Royal Corgi", i = 1, odds = 0.39, key = "R_1" },
-	{ name = "Royal Wolf", i = 2, odds = 0.24, key = "R_2" },
-	{ name = "Royal Ram", i = 3, odds = 0.18, key = "R_3" },
-	{ name = "Wizard Fox", i = 4, odds = 0.12, key = "R_4" },
-	{ name = "Crystal Tiger", i = 5, odds = 0.065, key = "R_5" },
-	{ name = "King Lion", i = 5, odds = 0.005, key = "R_5_2", secret = true },
+C.ROYAL_PETS = { -- v302 (user): every Royal Egg pet is SPECIAL; the rarer, the better (mult = x the zone's Common income)
+	{ name = "Royal Corgi", i = 5, odds = 0.39, key = "R_1", mult = 300 },
+	{ name = "Royal Wolf", i = 5, odds = 0.24, key = "R_2", mult = 400 },
+	{ name = "Royal Ram", i = 5, odds = 0.18, key = "R_3", mult = 550 },
+	{ name = "Wizard Fox", i = 5, odds = 0.12, key = "R_4", mult = 800 },
+	{ name = "Crystal Tiger", i = 5, odds = 0.065, key = "R_5", mult = 1200 },
+	{ name = "King Lion", i = 5, odds = 0.005, key = "R_5_2", secret = true, mult = 3000 },
 }
+-- v302 (user): 2 rare SPECIAL pets in every zone's normal eggs: pet { z, i = 5, t, v = 200 + k }, assets Pet_S<z>_<k>
+C.ZONE_SPECIALS = {
+	[1] = { "Sunking Lion", "Meadow Spirit Stag" },
+	[2] = { "Spore King Toad", "Mycelium Wolf" },
+	[3] = { "Candy Kaiser Bear", "Sugarglass Unicorn" },
+	[4] = { "Toy Titan Bear", "Clockwork Lion" },
+	[5] = { "Crystal Leviathan", "Prism Dolphin King" },
+	[6] = { "Pumpkin Lord Wolf", "Phantom Stag" },
+	[7] = { "Storm King Eagle", "Thunder Ram" },
+	[8] = { "Neon Overlord Tiger", "Hologram Panther" },
+	[9] = { "Sky Emperor Pegasus", "Cloud Titan Whale" },
+	[10] = { "Golden Emperor Phoenix", "Treasure Dragon" },
+	[11] = { "Cosmic Emperor Lion", "Nebula Seraph Owl" },
+	[12] = { "Lunar Sovereign Wolf", "Moonstone Golem Bear" },
+	[13] = { "Nebula Kraken King", "Starlight Leviathan" },
+	[14] = { "Asteroid Colossus Rhino", "Meteor King Drake" },
+	[15] = { "Solar Emperor Phoenix", "Forge Titan Bull" },
+	[16] = { "Comet King Mammoth", "Aurora Seraph Wolf" },
+	[17] = { "Xeno Overlord Gorilla", "Alien Queen Panther" },
+	[18] = { "Singularity Dragon", "Event Horizon Wolf" },
+	[19] = { "Omega Mecha Dragon", "Prime Robo Lion" },
+	[20] = { "Universe King Dragon", "Celestial Emperor Lion" },
+}
+C.SPECIAL_ODDS = 8000      -- 1 in 8000 (x egg luck, at most C.SPECIAL_MAXP) for a special instead of the rolled pet
+C.SPECIAL_MAXP = 0.03
+C.SPECIAL_SECOND = 0.3     -- of those, 30% are the 2nd (better) special
+C.SPECIAL_MULT = { 600, 1000 }
+C.SPECIAL_RAR = { name = "Special", color = Color3.fromRGB(255, 70, 200), odds = 8000 }
+function C.specialOf(pet)
+	local v = pet and pet.v or 0
+	local k = v - 200
+	local list = C.ZONE_SPECIALS[pet and pet.z or 0]
+	return (k == 1 or k == 2) and list and { name = list[k], k = k, key = "S" .. pet.z .. "_" .. k, mult = C.SPECIAL_MULT[k] } or nil
+end
+-- rarity shown for a pet: SPECIAL for royal + zone specials (odds = 1 in N of that exact pet)
+local rarCache = {}
+function C.rarOf(pet)
+	local rp = C.royalOf(pet)
+	if rp then
+		rarCache[rp.key] = rarCache[rp.key] or { name = "Special", color = C.SPECIAL_RAR.color, odds = math.floor(1 / rp.odds + 0.5), mult = rp.mult }
+		return rarCache[rp.key]
+	end
+	local sp = C.specialOf(pet)
+	if sp then
+		local key = "S" .. sp.k
+		rarCache[key] = rarCache[key] or { name = "Special", color = C.SPECIAL_RAR.color, odds = math.floor(C.SPECIAL_ODDS / (sp.k == 2 and C.SPECIAL_SECOND or 1 - C.SPECIAL_SECOND) + 0.5), mult = sp.mult }
+		return rarCache[key]
+	end
+	return C.RARITY[pet.i]
+end
+-- v302 MUTATIONS (only from the Royal Egg): pet.m = index; bonuses add up over the pets in the pen (capped)
+C.MUTATIONS = {
+	{ name = "Shiny", icon = "⚡", chance = 0.15, cash = 0.10 },
+	{ name = "Lucky", icon = "🍀", chance = 0.09, luck = 0.10 },
+	{ name = "Swift", icon = "💨", chance = 0.05, speed = 0.10 },
+	{ name = "Cosmic", icon = "🌌", chance = 0.01, cash = 0.25, luck = 0.15, speed = 0.10 },
+}
+C.MUT_CAP = 1.0
+function C.rollMutation()
+	local r, acc = math.random(), 0
+	for n, m in ipairs(C.MUTATIONS) do
+		acc = acc + m.chance
+		if r < acc then
+			return n
+		end
+	end
+	return nil
+end
+function C.mutText(pet)
+	local m = pet and pet.m and C.MUTATIONS[pet.m]
+	if not m then
+		return nil
+	end
+	local t = {}
+	for _, k in ipairs({ "cash", "luck", "speed" }) do
+		if m[k] then
+			table.insert(t, "+" .. math.floor(m[k] * 100 + 0.5) .. "% " .. k)
+		end
+	end
+	return m.icon .. " " .. m.name .. " " .. table.concat(t, " ")
+end
+-- pet <-> string for the client lists: z_i_t[_v[_m]]
+function C.petStr(pet)
+	local s = pet.z .. "_" .. pet.i .. "_" .. (pet.t or 1)
+	if pet.m then
+		return s .. "_" .. (pet.v or 1) .. "_" .. pet.m
+	end
+	return s .. ((pet.v or 1) > 1 and ("_" .. pet.v) or "")
+end
+function C.parsePet(k)
+	local z, i, t, v, m = string.match(k or "", "^(%d+)_(%d+)_(%d+)_?(%d*)_?(%d*)$")
+	if z and C.ZONES[tonumber(z)] and C.RARITY[tonumber(i)] then
+		local pet = { z = tonumber(z), i = tonumber(i), t = tonumber(t), v = tonumber(v), m = tonumber(m) }
+		if pet.v == 1 then
+			pet.v = nil
+		end
+		return pet
+	end
+	return nil
+end
+C.SPECIAL_SCALE = 0.75
 C.ROYAL_MULT = 2      -- a royal pet earns 2x the pet of the same rarity in that zone
 C.ROYAL_SCALE = 0.7   -- v286 (user): half of the old 1.35
 function C.royalOf(pet)
@@ -379,6 +480,15 @@ function C.petDef(pet)
 		end
 		return d
 	end
+	local sp = C.specialOf(pet)
+	if sp then
+		local d = royalDefs[sp.key]
+		if not d then
+			d = setmetatable({ name = sp.name }, { __index = base })
+			royalDefs[sp.key] = d
+		end
+		return d
+	end
 	local v = pet.v or 1
 	return (v > 1 and base.vars and base.vars[v]) or base
 end
@@ -389,15 +499,32 @@ end
 
 -- a pet is { z = zone, i = rarity index, t = tier (1 normal, 2 gold, 3 rainbow), v = variant (nil/1, 2, 3) }
 function C.petIncome(pet)
-	return C.ZONES[pet.z].pets[pet.i].income * C.TIER[pet.t or 1].mult * (C.royalOf(pet) and C.ROYAL_MULT or 1)
+	local sm = (C.royalOf(pet) or C.specialOf(pet) or {}).mult -- v302: specials = x mult of the zone's Common pet
+	if sm then
+		return C.ZONES[pet.z].pets[1].income * sm * C.TIER[pet.t or 1].mult
+	end
+	return C.ZONES[pet.z].pets[pet.i].income * C.TIER[pet.t or 1].mult
 end
 function C.petName(pet)
-	return C.TIER[pet.t or 1].name .. C.petDef(pet).name
+	local m = pet.m and C.MUTATIONS[pet.m]
+	return C.TIER[pet.t or 1].name .. (m and (m.name .. " ") or "") .. C.petDef(pet).name
+end
+-- a saved / sent v is valid: variant 1..n, royal 101..106, zone special 201..202
+function C.validV(z, i, v)
+	v = math.floor(tonumber(v) or 1)
+	if (v > 100 and v <= 100 + #C.ROYAL_PETS) or v == 201 or v == 202 then
+		return v
+	end
+	return math.clamp(v, 1, C.variantCount(z, i))
 end
 function C.petKey(pet) -- index key; also the asset key: Pet_<key>, Pet_<key>__<part>, Pet_<key>_G / _R
 	local rp = C.royalOf(pet)
 	if rp then
 		return rp.key
+	end
+	local sp = C.specialOf(pet)
+	if sp then
+		return sp.key
 	end
 	return pet.z .. "_" .. pet.i .. ((pet.v or 1) > 1 and ("_" .. pet.v) or "")
 end
@@ -461,13 +588,26 @@ function C.traitBonus(pets)
 			b[k] = math.min(C.TRAIT_CAP, b[k] + v)
 		end
 	end
+	local mb = { cash = 0, luck = 0, speed = 0 } -- v302: mutations add on top, own cap
+	for _, pet in ipairs(pets or {}) do
+		local m = pet.m and C.MUTATIONS[pet.m]
+		if m then
+			for k in pairs(mb) do
+				mb[k] = math.min(C.MUT_CAP, mb[k] + (m[k] or 0))
+			end
+		end
+	end
+	for k in pairs(b) do
+		b[k] = b[k] + mb[k]
+	end
 	return b
 end
 function C.traitText(pet)
 	local tr = C.petTrait(pet)
 	local v = C.TRAIT_BONUS[pet.i]
 	local what = { cash = "cash", luck = "egg luck", speed = "speed" }
-	return tr.icon .. " " .. tr.label .. (v and ("  +" .. math.floor(v * 100 + 0.5) .. "% " .. what[tr.bonus]) or "")
+	local mt = C.mutText(pet)
+	return tr.icon .. " " .. tr.label .. (v and ("  +" .. math.floor(v * 100 + 0.5) .. "% " .. what[tr.bonus]) or "") .. (mt and ("  " .. mt) or "")
 end
 
 -- upgrades: level starts at 0
@@ -626,6 +766,8 @@ end
 function C.buildPet(pet, s, anchored)
 	if C.royalOf(pet) then
 		s = s * C.ROYAL_SCALE
+	elseif C.specialOf(pet) then
+		s = s * C.SPECIAL_SCALE
 	end
 	local def = C.petDef(pet)
 	local tier = pet.t or 1

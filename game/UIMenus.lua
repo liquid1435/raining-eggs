@@ -307,7 +307,7 @@ function M.init(X)
 		ColorSequenceKeypoint.new(0.8, Color3.fromRGB(70, 160, 255)), ColorSequenceKeypoint.new(1, Color3.fromRGB(190, 90, 255)),
 	})
 	local function petCard(parent, pet, ribbonH)
-		local rar = C.RARITY[pet.i]
+		local rar = C.rarOf(pet)
 		local col = rar.color
 		ribbonH = ribbonH or 0.2
 		local c = make("Frame", { BackgroundColor3 = WHITE, BorderSizePixel = 0, ZIndex = 2, ClipsDescendants = true }, parent)
@@ -403,9 +403,9 @@ function M.init(X)
 	local function parsePets(s)
 		local out = {}
 		for _, k in ipairs(string.split(s or "", ",")) do
-			local z, i, t, v = string.match(k, "^(%d+)_(%d+)_(%d+)_?(%d*)$")
-			if z and C.ZONES[tonumber(z)] and C.RARITY[tonumber(i)] then
-				table.insert(out, { z = tonumber(z), i = tonumber(i), t = tonumber(t), v = tonumber(v) })
+			local pet = C.parsePet(k) -- v302: + mutation
+			if pet then
+				table.insert(out, pet)
 			end
 		end
 		return out
@@ -487,7 +487,7 @@ function M.init(X)
 				return
 			end
 			local tr = C.petTrait(pet)
-			info.Text = C.petName(pet) .. "  -  " .. C.RARITY[pet.i].name .. "  -  $" .. C.fmt(C.petIncome(pet)) .. "/s  -  " .. tr.icon .. " " .. tr.label
+			info.Text = C.petName(pet) .. "  -  " .. C.rarOf(pet).name .. "  -  $" .. C.fmt(C.petIncome(pet)) .. "/s  -  " .. tr.icon .. " " .. tr.label
 			if pet.basket then
 				info.Text = C.petName(pet) .. "  -  in your basket: bring it to your pen"
 			end
@@ -546,14 +546,14 @@ function M.init(X)
 			end
 			local found = nil
 			for n, pet in ipairs(list) do
-				local col = C.RARITY[pet.i].color
+				local col = C.rarOf(pet).color
 				local card = make("TextButton", { AutoButtonColor = false, Text = "", LayoutOrder = n, ZIndex = 2 }, grid)
 				face(card, col, 0.14)
 				local nameL = title(card, UDim2.fromScale(0.9, 0.11), UDim2.fromScale(0.05, 0.04), 24, C.petName(pet))
 				nameL.ZIndex = 3
 				local v = X.petView(card, pet, UDim2.fromScale(1, 0.56), UDim2.fromScale(0, 0.14))
 				v.ZIndex = 3
-				local rarL = title(card, UDim2.fromScale(0.9, 0.12), UDim2.fromScale(0.05, 0.72), 26, C.RARITY[pet.i].name:upper())
+				local rarL = title(card, UDim2.fromScale(0.9, 0.12), UDim2.fromScale(0.05, 0.72), 26, C.rarOf(pet).name:upper())
 				rarL.ZIndex = 3
 				local incL = title(card, UDim2.fromScale(0.86, 0.09), UDim2.fromScale(0.07, 0.86), 20, "$" .. C.fmt(C.petIncome(pet)) .. "/s")
 				incL.Font = Enum.Font.FredokaOne
@@ -848,7 +848,7 @@ function M.init(X)
 		clear(sellGrid)
 		local list = parsePets(str)
 		for i, pet in ipairs(list) do
-			local rar = C.RARITY[pet.i]
+			local rar = C.rarOf(pet)
 			local id = where .. i
 			local c = card(sellGrid, rar.color, UDim2.new(), UDim2.new())
 			c.LayoutOrder = (6 - pet.i) * 1000 + i -- rarest first
@@ -1148,7 +1148,7 @@ function M.init(X)
 		local petRow = make("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(0.75, 0.5), Position = UDim2.fromScale(0.235, 0.28), ZIndex = 12 }, fc)
 		local petSlots = {}
 		for i = 1, #C.ROYAL_PETS do -- v272: the 6 royal pets of the egg
-			local s = frame(petRow, UDim2.fromScale(0.158, 1), UDim2.fromScale((i - 1) * 0.1685, 0), Color3.fromRGB(70, 20, 60), Color3.fromRGB(35, 8, 35), C.RARITY[C.ROYAL_PETS[i].i].color, 13, 0.1)
+			local s = frame(petRow, UDim2.fromScale(0.158, 1), UDim2.fromScale((i - 1) * 0.1685, 0), Color3.fromRGB(70, 20, 60), Color3.fromRGB(35, 8, 35), C.SPECIAL_RAR.color, 13, 0.1)
 			local pct = txt(s, UDim2.fromScale(0.9, 0.2), UDim2.fromScale(0.05, 0.02), 28, "", WHITE, nil, nil, 16)
 			local inc = txt(s, UDim2.fromScale(0.9, 0.16), UDim2.fromScale(0.05, 0.82), 22, "", Color3.fromRGB(255, 222, 70), nil, nil, 16)
 			local holder = make("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 0.62), Position = UDim2.fromScale(0, 0.2), ZIndex = 14 }, s)
@@ -1168,7 +1168,7 @@ function M.init(X)
 		local featT = 2 -- v276 (user): the royal pets show their coats in turn: Gold -> Rainbow -> normal
 		local function refreshFeatured()
 			local z = math.clamp(attr("Unlocked", 1), 1, #C.ZONES)
-			fsub.Text = "EXCLUSIVE pets  ·  x" .. C.ROYAL_MULT .. " income  ·  can be GOLD or RAINBOW"
+			fsub.Text = "ALL SPECIAL pets  ·  rarer = better  ·  can get a MUTATION ⚡🍀💨🌌"
 			for i, s in ipairs(petSlots) do
 				local rp = C.ROYAL_PETS[i]
 				local p = rp.odds * 100

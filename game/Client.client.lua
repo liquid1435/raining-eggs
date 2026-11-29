@@ -566,6 +566,17 @@ stormBanner:GetPropertyChangedSignal("Visible"):Connect(function()
 	TweenService:Create(barBg, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = stormBanner.Visible and BAR_LOW or BAR_HIGH }):Play()
 end)
 
+-- v302: dark rounded label pill under a corner badge (boosts + weekly event timer), returns the TextLabel
+local function X_pill(hold, text)
+	local pill = make("Frame", { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 1), Size = UDim2.fromScale(1, 26 / 92),
+		BackgroundColor3 = Color3.fromRGB(22, 20, 44), BackgroundTransparency = 0.1, ZIndex = 6 }, hold)
+	make("UICorner", { CornerRadius = UDim.new(1, 0) }, pill)
+	make("UIStroke", { Thickness = 2, Color = Color3.fromRGB(255, 255, 255), Transparency = 0.75, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, pill)
+	local t = make("TextLabel", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.86, 0.72),
+		Font = Enum.Font.FredokaOne, TextScaled = true, TextColor3 = WHITE, Text = text, ZIndex = 7 }, pill)
+	return t
+end
+
 -- v294 (user: after buying I want to see my boosts in the bottom corner): round badges stacked above the weekly event
 -- button: treadmill xN (bolt), 2x CASH (cash bill), 2x LUCK (clover) - each only when owned. Re-checked every second too.
 do
@@ -575,24 +586,25 @@ do
 		{ id = "luck2", icon = "clover", col = Color3.fromRGB(40, 170, 255), text = "x2 LUCK" },
 	}
 	-- v298 (user): side by side, going to the LEFT of the weekly event button (same row)
-	local col = make("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 1), Position = UDim2.fromScale(1 - 96 / 1920, 1 - 30 / 1080),
-		Size = UDim2.fromScale(260 / 1920, 72 / 1080), ZIndex = 5 }, gui)
-	make("UIAspectRatioConstraint", { AspectRatio = 260 / 72 }, col)
-	make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0.04, 0), SortOrder = Enum.SortOrder.LayoutOrder,
+	-- v302 (user: labels overlapped): every badge is the same 84x92 slot (ball + dark label pill), 14 px apart
+	local SW, SH, GAP = 84, 92, 14
+	local CW = 3 * SW + 2 * GAP
+	local col = make("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 1), Position = UDim2.fromScale(1 - (24 + SW + GAP) / 1920, 1 - 24 / 1080),
+		Size = UDim2.fromScale(CW / 1920, SH / 1080), ZIndex = 5 }, gui)
+	make("UIAspectRatioConstraint", { AspectRatio = CW / SH }, col)
+	make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(GAP / CW, 0), SortOrder = Enum.SortOrder.LayoutOrder,
 		HorizontalAlignment = Enum.HorizontalAlignment.Right, VerticalAlignment = Enum.VerticalAlignment.Bottom }, col)
 	local items = {}
 	for k, b in ipairs(BOOSTS) do
-		local hold = make("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(58 / 260, 1), LayoutOrder = -k, Visible = false, ZIndex = 5 }, col)
-		local ball = make("Frame", { BackgroundColor3 = b.col, Size = UDim2.fromScale(1, 0.8), ZIndex = 5 }, hold)
+		local hold = make("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(SW / CW, 1), LayoutOrder = -k, Visible = false, ZIndex = 5 }, col)
+		local ball = make("Frame", { BackgroundColor3 = b.col, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0), Size = UDim2.fromScale(58 / SW, 58 / SH), ZIndex = 5 }, hold)
 		make("UICorner", { CornerRadius = UDim.new(1, 0) }, ball)
 		make("UIStroke", { Thickness = 3, Color = BLACK, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, ball)
 		make("UIGradient", { Rotation = 90, Color = ColorSequence.new(b.col:Lerp(WHITE, 0.35), b.col) }, ball)
 		local ic = icon(ball, b.icon, UDim2.fromScale(0.72, 0.72), UDim2.fromScale(0.5, 0.5), Vector2.new(0.5, 0.5))
 		ic.ZIndex = 6
 		wobbly[ic] = nil
-		local t = make("TextLabel", { BackgroundTransparency = 1, Size = UDim2.fromScale(1.7, 0.26), Position = UDim2.fromScale(-0.35, 0.76),
-			Font = Enum.Font.FredokaOne, TextScaled = true, TextColor3 = WHITE, Text = b.text or "", ZIndex = 6 }, hold)
-		make("UIStroke", { Thickness = 2, Color = BLACK }, t)
+		local t = X_pill(hold, b.text or "")
 		items[b.id] = { hold = hold, t = t }
 	end
 	local function upd()
@@ -651,25 +663,21 @@ do
 	local EV_COL = { luck = Color3.fromRGB(60, 200, 90), gold = Color3.fromRGB(255, 190, 40), cash = Color3.fromRGB(40, 190, 120),
 		rainbow = Color3.fromRGB(230, 80, 200), storm = Color3.fromRGB(140, 90, 240) }
 	local holder = make("Frame", {
-		BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 1), Position = UDim2.fromScale(1 - 24 / 1920, 1 - 30 / 1080), Size = UDim2.fromScale(58 / 1920, 72 / 1080), -- v178: bottom-right corner
+		BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 1), Position = UDim2.fromScale(1 - 24 / 1920, 1 - 24 / 1080), Size = UDim2.fromScale(84 / 1920, 92 / 1080), -- v178: bottom-right corner; v302 same slot as the boosts
 	}, gui)
-	make("UIAspectRatioConstraint", { AspectRatio = 0.82 }, holder)
+	make("UIAspectRatioConstraint", { AspectRatio = 84 / 92 }, holder)
 	local btn = make("ImageButton", {
-		BackgroundColor3 = EV_COL.luck, Size = UDim2.fromScale(1, 0.82), AutoButtonColor = true, Image = "",
+		BackgroundColor3 = EV_COL.luck, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0), Size = UDim2.fromScale(58 / 84, 58 / 92), AutoButtonColor = true, Image = "",
 	}, holder)
 	make("UICorner", { CornerRadius = UDim.new(1, 0) }, btn)
 	make("UIStroke", { Thickness = 3, Color = BLACK, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, btn)
 	local bgGrad = make("UIGradient", { Rotation = 90 }, btn)
 	local ic = icon(btn, "clover", UDim2.fromScale(0.72, 0.72), UDim2.fromScale(0.5, 0.5), Vector2.new(0.5, 0.5))
 	ic.ZIndex = 3
-	local timerT = make("TextLabel", {
-		BackgroundTransparency = 1, Size = UDim2.fromScale(1.5, 0.22), Position = UDim2.fromScale(-0.25, 0.8),
-		Font = Enum.Font.FredokaOne, TextScaled = true, TextColor3 = WHITE, Text = "",
-	}, holder)
-	make("UIStroke", { Thickness = 2, Color = BLACK }, timerT)
+	local timerT = X_pill(holder, "")
 	-- the bubble that opens on tap
 	local bubble = make("Frame", {
-		Visible = false, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(-0.15, 0.4), Size = UDim2.fromScale(5.4, 0.62),
+		Visible = false, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(-0.1, 0.32), Size = UDim2.fromScale(3.75, 0.5),
 		BackgroundColor3 = Color3.fromRGB(28, 24, 58), ZIndex = 5,
 	}, holder)
 	make("UICorner", { CornerRadius = UDim.new(0.3, 0) }, bubble)
@@ -693,7 +701,7 @@ do
 		TweenService:Create(sc, TweenInfo.new(0.25, Enum.EasingStyle.Back), { Scale = 1 }):Play()
 	end)
 	local friendT = make("TextLabel", {
-		BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 1), Size = UDim2.fromScale(4, 0.24), Position = UDim2.fromScale(1, -0.04),
+		BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 1), Size = UDim2.fromScale(2.8, 0.2), Position = UDim2.fromScale(1, -0.04),
 		Visible = false, Font = Enum.Font.FredokaOne, TextScaled = true, TextXAlignment = Enum.TextXAlignment.Right,
 		TextColor3 = Color3.fromRGB(120, 230, 255), Text = "",
 	}, holder)
@@ -1423,11 +1431,10 @@ do
 		local function rows(str, where, tag)
 			local i = 0
 			for _, k in ipairs(string.split(str, ",")) do
-				local z, idx, t, vv = string.match(k, "^(%d+)_(%d+)_(%d+)_?(%d*)$")
-				if z then
+				local pet = C.parsePet(k) -- v302: + mutation
+				if pet then
 					i = i + 1
 					n = n + 1
-					local pet = { z = tonumber(z), i = tonumber(idx), t = tonumber(t), v = tonumber(vv) }
 					local price = math.floor(C.petIncome(pet) * C.SELL_MULT)
 					local row = make("TextButton", { LayoutOrder = n, Size = UDim2.new(0.95, 0, 0, 46), BackgroundColor3 = WHITE, AutoButtonColor = true, Text = "", ZIndex = 3 }, list)
 					corner(row, 0.25)
@@ -3281,7 +3288,7 @@ local function drawShow(sh, dt)
 			local u = eo((pa - tn) / 0.6)
 			setText(petNameL, C.petName(sh.pet), u)
 			nameScale.Scale = 0.85 + 0.15 * u
-			local odds = sh.job.secret and SECRET_ODDS or C.RARITY[sh.pet.i].odds
+			local odds = sh.job.secret and SECRET_ODDS or C.rarOf(sh.pet).odds
 			setText(oddsL, (sh.job.isNew and "NEW!   " or "") .. "1 / " .. C.comma(odds), eo((pa - tn - 0.3) / 0.5))
 		end
 	end
@@ -3344,7 +3351,7 @@ local function enqueue(job)
 			local job1 = table.remove(queue, 1)
 			-- big batch: Common/Uncommon only get a line of text; Rare plays faster; Epic+ always get the full show
 			if #queue >= 3 and job1.pet.i < 3 and not job1.secret then
-				showNote(C.petName(job1.pet) .. "  (1 in " .. C.comma(C.RARITY[job1.pet.i].odds) .. ")", "good")
+				showNote(C.petName(job1.pet) .. "  (1 in " .. C.comma(C.rarOf(job1.pet).odds) .. ")", "good")
 				task.wait(0.2)
 			else
 				job1.fast = #queue > 0 and job1.pet.i < 4
@@ -3355,7 +3362,7 @@ local function enqueue(job)
 					ok, err = pcall(function()
 						require(HV).play(job1, {
 							eggMesh = eggMesh, buildPet = C.buildPet, hfx = hfx, petName = C.petName,
-							oddsText = "1 / " .. C.comma(job1.secret and SECRET_ODDS or C.RARITY[job1.pet.i].odds),
+							oddsText = "1 / " .. C.comma(job1.secret and SECRET_ODDS or C.rarOf(job1.pet).odds),
 							fastPass = UI.hasPass and UI.hasPass("fast"), eggColor = rgb(C.ZONES[job1.pet.z].eggCol),
 						})
 					end)
@@ -4785,16 +4792,24 @@ task.spawn(function()
 	player:GetAttributeChangedSignal("Unlocked"):Connect(function()
 		bannerUntil = os.clock() + 3.4 -- v131: the NEW ZONE UNLOCKED banner is showing (same spot as the zone title)
 	end)
+	local titleTok, titleGui = 0, nil -- v302 (user): a new zone title replaces the old one at once (no overlap)
 	local function title(name, sub)
+		titleTok = titleTok + 1
+		local my = titleTok
+		if titleGui then
+			titleGui:Destroy()
+			titleGui = nil
+		end
 		task.wait(0.15)
 		if os.clock() < bannerUntil then
 			task.wait(bannerUntil - os.clock())
 		end
 		local pg = player:FindFirstChildOfClass("PlayerGui")
-		if not pg then
+		if not pg or my ~= titleTok then
 			return
 		end
 		local sg = Instance.new("ScreenGui")
+		titleGui = sg
 		sg.Name, sg.ResetOnSpawn, sg.IgnoreGuiInset = "CosmicTitle", false, true
 		local t = Instance.new("TextLabel")
 		t.BackgroundTransparency, t.AnchorPoint = 1, Vector2.new(0.5, 0.5)
@@ -4819,10 +4834,16 @@ task.spawn(function()
 		TweenS:Create(t, info, { TextTransparency = 0 }):Play()
 		TweenS:Create(s, info, { TextTransparency = 0 }):Play()
 		task.delay(3.5, function()
+			if my ~= titleTok then
+				return
+			end
 			TweenS:Create(t, info, { TextTransparency = 1 }):Play()
 			TweenS:Create(s, info, { TextTransparency = 1 }):Play()
 			task.wait(1)
 			sg:Destroy()
+			if titleGui == sg then
+				titleGui = nil
+			end
 		end)
 	end
 	local function enter()
@@ -5074,7 +5095,7 @@ task.spawn(function()
 			portalFlash(CYANP)
 			leave()
 		end
-		if now then -- a big title for every world 2 zone you walk into
+		if now and C.W2_WALK_TITLES then -- v302 (user): off - like world 1, only the NEW ZONE UNLOCKED banner, once
 			local zi = C.w2Zone(hrp.Position.Z)
 			if zi ~= lastZone then
 				lastZone = zi
@@ -5445,9 +5466,9 @@ do
 	local function rebuild()
 		local list, eqN = {}, attr("Equipped", 0)
 		for _, kk in ipairs(string.split(attr("PetList", ""), ",")) do
-			local z, i, t, v = string.match(kk, "^(%d+)_(%d+)_(%d+)_?(%d*)$")
-			if z then
-				table.insert(list, { z = tonumber(z), i = tonumber(i), t = tonumber(t), v = tonumber(v) })
+			local pet = C.parsePet(kk) -- v302: + mutation
+			if pet then
+				table.insert(list, pet)
 			end
 		end
 		local key = attr("PetList", "") .. "|" .. eqN

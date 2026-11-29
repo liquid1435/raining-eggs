@@ -1,0 +1,1762 @@
+[
+ {
+  "name": "Sunking Lion",
+  "variant": 1,
+  "zone": "Sunny Meadow",
+  "zone_number": "S1",
+  "rarity": "Common",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/301_Sunking Lion",
+  "files": [
+   "Sunking Lion.fbx",
+   "Sunking Lion.png",
+   "Sunking Lion_Gold.png",
+   "Sunking Lion_Rainbow.png",
+   "Sunking Lion_Emission.png",
+   "Sunking Lion_Flow.png",
+   "Sunking Lion_Lum.png"
+  ],
+  "triangles": 6558,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "special_version": 2,
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Sunking Lion_Flow.png",
+   "brightness": "Sunking Lion_Lum.png",
+   "preview": "renders/sheet_SP2_A.png"
+  }
+ },
+ {
+  "name": "Meadow Spirit Stag",
+  "variant": 1,
+  "zone": "Sunny Meadow",
+  "zone_number": "S1",
+  "rarity": "Uncommon",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/302_Meadow Spirit Stag",
+  "files": [
+   "Meadow Spirit Stag.fbx",
+   "Meadow Spirit Stag.png",
+   "Meadow Spirit Stag_Gold.png",
+   "Meadow Spirit Stag_Rainbow.png",
+   "Meadow Spirit Stag_Emission.png",
+   "Meadow Spirit Stag_Flow.png",
+   "Meadow Spirit Stag_Lum.png"
+  ],
+  "triangles": 6846,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "special_version": 2,
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Meadow Spirit Stag_Flow.png",
+   "brightness": "Meadow Spirit Stag_Lum.png",
+   "preview": "renders/sheet_SP2_A.png"
+  }
+ },
+ {
+  "name": "Spore King Toad",
+  "variant": 1,
+  "zone": "Mushroom Grove",
+  "zone_number": "S2",
+  "rarity": "Common",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/304_Spore King Toad",
+  "files": [
+   "Spore King Toad.fbx",
+   "Spore King Toad.png",
+   "Spore King Toad_Gold.png",
+   "Spore King Toad_Rainbow.png",
+   "Spore King Toad_Emission.png",
+   "Spore King Toad_Flow.png",
+   "Spore King Toad_Lum.png"
+  ],
+  "triangles": 6640,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "special_version": 2,
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Spore King Toad_Flow.png",
+   "brightness": "Spore King Toad_Lum.png",
+   "preview": "renders/sheet_SP2_A.png"
+  }
+ },
+ {
+  "name": "Mycelium Wolf",
+  "variant": 1,
+  "zone": "Mushroom Grove",
+  "zone_number": "S2",
+  "rarity": "Uncommon",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/305_Mycelium Wolf",
+  "files": [
+   "Mycelium Wolf.fbx",
+   "Mycelium Wolf.png",
+   "Mycelium Wolf_Gold.png",
+   "Mycelium Wolf_Rainbow.png",
+   "Mycelium Wolf_Emission.png",
+   "Mycelium Wolf_Flow.png",
+   "Mycelium Wolf_Lum.png"
+  ],
+  "triangles": 6268,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "special_version": 2,
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Mycelium Wolf_Flow.png",
+   "brightness": "Mycelium Wolf_Lum.png",
+   "preview": "renders/sheet_SP2_A.png"
+  }
+ },
+ {
+  "name": "Candy Kaiser Bear",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Candy Canyon",
+  "zone_number": "S3",
+  "rarity": "Common",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/307_Candy Kaiser Bear",
+  "files": [
+   "Candy Kaiser Bear.fbx",
+   "Candy Kaiser Bear.png",
+   "Candy Kaiser Bear_Gold.png",
+   "Candy Kaiser Bear_Rainbow.png",
+   "Candy Kaiser Bear_Emission.png",
+   "Candy Kaiser Bear_Flow.png",
+   "Candy Kaiser Bear_Lum.png"
+  ],
+  "triangles": 6286,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Candy Kaiser Bear_Flow.png",
+   "brightness": "Candy Kaiser Bear_Lum.png",
+   "preview": "renders/sheet_SP2_B.png"
+  }
+ },
+ {
+  "name": "Sugarglass Unicorn",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Candy Canyon",
+  "zone_number": "S3",
+  "rarity": "Uncommon",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/308_Sugarglass Unicorn",
+  "files": [
+   "Sugarglass Unicorn.fbx",
+   "Sugarglass Unicorn.png",
+   "Sugarglass Unicorn_Gold.png",
+   "Sugarglass Unicorn_Rainbow.png",
+   "Sugarglass Unicorn_Emission.png",
+   "Sugarglass Unicorn_Flow.png",
+   "Sugarglass Unicorn_Lum.png"
+  ],
+  "triangles": 5650,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Sugarglass Unicorn_Flow.png",
+   "brightness": "Sugarglass Unicorn_Lum.png",
+   "preview": "renders/sheet_SP2_B.png"
+  }
+ },
+ {
+  "name": "Toy Titan Bear",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Toy Town",
+  "zone_number": "S4",
+  "rarity": "Common",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/310_Toy Titan Bear",
+  "files": [
+   "Toy Titan Bear.fbx",
+   "Toy Titan Bear.png",
+   "Toy Titan Bear_Gold.png",
+   "Toy Titan Bear_Rainbow.png",
+   "Toy Titan Bear_Emission.png",
+   "Toy Titan Bear_Flow.png",
+   "Toy Titan Bear_Lum.png"
+  ],
+  "triangles": 6652,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Toy Titan Bear_Flow.png",
+   "brightness": "Toy Titan Bear_Lum.png",
+   "preview": "renders/sheet_SP2_B.png"
+  }
+ },
+ {
+  "name": "Clockwork Lion",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Toy Town",
+  "zone_number": "S4",
+  "rarity": "Uncommon",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/311_Clockwork Lion",
+  "files": [
+   "Clockwork Lion.fbx",
+   "Clockwork Lion.png",
+   "Clockwork Lion_Gold.png",
+   "Clockwork Lion_Rainbow.png",
+   "Clockwork Lion_Emission.png",
+   "Clockwork Lion_Flow.png",
+   "Clockwork Lion_Lum.png"
+  ],
+  "triangles": 6862,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Clockwork Lion_Flow.png",
+   "brightness": "Clockwork Lion_Lum.png",
+   "preview": "renders/sheet_SP2_B.png"
+  }
+ },
+ {
+  "name": "Crystal Leviathan",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Crystal Coast",
+  "zone_number": "S5",
+  "rarity": "Common",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/313_Crystal Leviathan",
+  "files": [
+   "Crystal Leviathan.fbx",
+   "Crystal Leviathan.png",
+   "Crystal Leviathan_Gold.png",
+   "Crystal Leviathan_Rainbow.png",
+   "Crystal Leviathan_Emission.png",
+   "Crystal Leviathan_Flow.png",
+   "Crystal Leviathan_Lum.png"
+  ],
+  "triangles": 6234,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Crystal Leviathan_Flow.png",
+   "brightness": "Crystal Leviathan_Lum.png",
+   "preview": "renders/sheet_SP2_C.png"
+  }
+ },
+ {
+  "name": "Prism Dolphin King",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Crystal Coast",
+  "zone_number": "S5",
+  "rarity": "Uncommon",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/314_Prism Dolphin King",
+  "files": [
+   "Prism Dolphin King.fbx",
+   "Prism Dolphin King.png",
+   "Prism Dolphin King_Gold.png",
+   "Prism Dolphin King_Rainbow.png",
+   "Prism Dolphin King_Emission.png",
+   "Prism Dolphin King_Flow.png",
+   "Prism Dolphin King_Lum.png"
+  ],
+  "triangles": 6272,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Prism Dolphin King_Flow.png",
+   "brightness": "Prism Dolphin King_Lum.png",
+   "preview": "renders/sheet_SP2_C.png"
+  }
+ },
+ {
+  "name": "Pumpkin Lord Wolf",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Spooky Hollow",
+  "zone_number": "S6",
+  "rarity": "Common",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/316_Pumpkin Lord Wolf",
+  "files": [
+   "Pumpkin Lord Wolf.fbx",
+   "Pumpkin Lord Wolf.png",
+   "Pumpkin Lord Wolf_Gold.png",
+   "Pumpkin Lord Wolf_Rainbow.png",
+   "Pumpkin Lord Wolf_Emission.png",
+   "Pumpkin Lord Wolf_Flow.png",
+   "Pumpkin Lord Wolf_Lum.png"
+  ],
+  "triangles": 5166,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Pumpkin Lord Wolf_Flow.png",
+   "brightness": "Pumpkin Lord Wolf_Lum.png",
+   "preview": "renders/sheet_SP2_C.png"
+  }
+ },
+ {
+  "name": "Phantom Stag",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Spooky Hollow",
+  "zone_number": "S6",
+  "rarity": "Uncommon",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/317_Phantom Stag",
+  "files": [
+   "Phantom Stag.fbx",
+   "Phantom Stag.png",
+   "Phantom Stag_Gold.png",
+   "Phantom Stag_Rainbow.png",
+   "Phantom Stag_Emission.png",
+   "Phantom Stag_Flow.png",
+   "Phantom Stag_Lum.png"
+  ],
+  "triangles": 5860,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Phantom Stag_Flow.png",
+   "brightness": "Phantom Stag_Lum.png",
+   "preview": "renders/sheet_SP2_C.png"
+  }
+ },
+ {
+  "name": "Storm King Eagle",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Thunder Peaks",
+  "zone_number": "S7",
+  "rarity": "Common",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/319_Storm King Eagle",
+  "files": [
+   "Storm King Eagle.fbx",
+   "Storm King Eagle.png",
+   "Storm King Eagle_Gold.png",
+   "Storm King Eagle_Rainbow.png",
+   "Storm King Eagle_Emission.png",
+   "Storm King Eagle_Flow.png",
+   "Storm King Eagle_Lum.png"
+  ],
+  "triangles": 6566,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Storm King Eagle_Flow.png",
+   "brightness": "Storm King Eagle_Lum.png",
+   "preview": "renders/sheet_SP2_D.png"
+  }
+ },
+ {
+  "name": "Thunder Ram",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Thunder Peaks",
+  "zone_number": "S7",
+  "rarity": "Uncommon",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/320_Thunder Ram",
+  "files": [
+   "Thunder Ram.fbx",
+   "Thunder Ram.png",
+   "Thunder Ram_Gold.png",
+   "Thunder Ram_Rainbow.png",
+   "Thunder Ram_Emission.png",
+   "Thunder Ram_Flow.png",
+   "Thunder Ram_Lum.png"
+  ],
+  "triangles": 6504,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Thunder Ram_Flow.png",
+   "brightness": "Thunder Ram_Lum.png",
+   "preview": "renders/sheet_SP2_D.png"
+  }
+ },
+ {
+  "name": "Neon Overlord Tiger",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Neon City",
+  "zone_number": "S8",
+  "rarity": "Common",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/322_Neon Overlord Tiger",
+  "files": [
+   "Neon Overlord Tiger.fbx",
+   "Neon Overlord Tiger.png",
+   "Neon Overlord Tiger_Gold.png",
+   "Neon Overlord Tiger_Rainbow.png",
+   "Neon Overlord Tiger_Emission.png",
+   "Neon Overlord Tiger_Flow.png",
+   "Neon Overlord Tiger_Lum.png"
+  ],
+  "triangles": 6872,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Neon Overlord Tiger_Flow.png",
+   "brightness": "Neon Overlord Tiger_Lum.png",
+   "preview": "renders/sheet_SP2_D.png"
+  }
+ },
+ {
+  "name": "Hologram Panther",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Neon City",
+  "zone_number": "S8",
+  "rarity": "Uncommon",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/323_Hologram Panther",
+  "files": [
+   "Hologram Panther.fbx",
+   "Hologram Panther.png",
+   "Hologram Panther_Gold.png",
+   "Hologram Panther_Rainbow.png",
+   "Hologram Panther_Emission.png",
+   "Hologram Panther_Flow.png",
+   "Hologram Panther_Lum.png"
+  ],
+  "triangles": 4980,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Hologram Panther_Flow.png",
+   "brightness": "Hologram Panther_Lum.png",
+   "preview": "renders/sheet_SP2_D.png"
+  }
+ },
+ {
+  "name": "Sky Emperor Pegasus",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Cloud Kingdom",
+  "zone_number": "S9",
+  "rarity": "Common",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/325_Sky Emperor Pegasus",
+  "files": [
+   "Sky Emperor Pegasus.fbx",
+   "Sky Emperor Pegasus.png",
+   "Sky Emperor Pegasus_Gold.png",
+   "Sky Emperor Pegasus_Rainbow.png",
+   "Sky Emperor Pegasus_Emission.png",
+   "Sky Emperor Pegasus_Flow.png",
+   "Sky Emperor Pegasus_Lum.png"
+  ],
+  "triangles": 6276,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Sky Emperor Pegasus_Flow.png",
+   "brightness": "Sky Emperor Pegasus_Lum.png",
+   "preview": "renders/sheet_SP2_E.png"
+  }
+ },
+ {
+  "name": "Cloud Titan Whale",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Cloud Kingdom",
+  "zone_number": "S9",
+  "rarity": "Uncommon",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/326_Cloud Titan Whale",
+  "files": [
+   "Cloud Titan Whale.fbx",
+   "Cloud Titan Whale.png",
+   "Cloud Titan Whale_Gold.png",
+   "Cloud Titan Whale_Rainbow.png",
+   "Cloud Titan Whale_Emission.png",
+   "Cloud Titan Whale_Flow.png",
+   "Cloud Titan Whale_Lum.png"
+  ],
+  "triangles": 6058,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Cloud Titan Whale_Flow.png",
+   "brightness": "Cloud Titan Whale_Lum.png",
+   "preview": "renders/sheet_SP2_E.png"
+  }
+ },
+ {
+  "name": "Golden Emperor Phoenix",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Golden Nest",
+  "zone_number": "S10",
+  "rarity": "Common",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/328_Golden Emperor Phoenix",
+  "files": [
+   "Golden Emperor Phoenix.fbx",
+   "Golden Emperor Phoenix.png",
+   "Golden Emperor Phoenix_Gold.png",
+   "Golden Emperor Phoenix_Rainbow.png",
+   "Golden Emperor Phoenix_Emission.png",
+   "Golden Emperor Phoenix_Flow.png",
+   "Golden Emperor Phoenix_Lum.png"
+  ],
+  "triangles": 6788,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Golden Emperor Phoenix_Flow.png",
+   "brightness": "Golden Emperor Phoenix_Lum.png",
+   "preview": "renders/sheet_SP2_E.png"
+  }
+ },
+ {
+  "name": "Treasure Dragon",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Golden Nest",
+  "zone_number": "S10",
+  "rarity": "Uncommon",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/329_Treasure Dragon",
+  "files": [
+   "Treasure Dragon.fbx",
+   "Treasure Dragon.png",
+   "Treasure Dragon_Gold.png",
+   "Treasure Dragon_Rainbow.png",
+   "Treasure Dragon_Emission.png",
+   "Treasure Dragon_Flow.png",
+   "Treasure Dragon_Lum.png"
+  ],
+  "triangles": 6814,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Treasure Dragon_Flow.png",
+   "brightness": "Treasure Dragon_Lum.png",
+   "preview": "renders/sheet_SP2_E.png"
+  }
+ },
+ {
+  "name": "Cosmic Emperor Lion",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Cosmic Nest",
+  "zone_number": "S11",
+  "rarity": "Common",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/331_Cosmic Emperor Lion",
+  "files": [
+   "Cosmic Emperor Lion.fbx",
+   "Cosmic Emperor Lion.png",
+   "Cosmic Emperor Lion_Gold.png",
+   "Cosmic Emperor Lion_Rainbow.png",
+   "Cosmic Emperor Lion_Emission.png",
+   "Cosmic Emperor Lion_Flow.png",
+   "Cosmic Emperor Lion_Lum.png"
+  ],
+  "triangles": 6346,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Cosmic Emperor Lion_Flow.png",
+   "brightness": "Cosmic Emperor Lion_Lum.png",
+   "preview": "renders/sheet_SP2_F.png"
+  }
+ },
+ {
+  "name": "Nebula Seraph Owl",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Cosmic Nest",
+  "zone_number": "S11",
+  "rarity": "Uncommon",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/332_Nebula Seraph Owl",
+  "files": [
+   "Nebula Seraph Owl.fbx",
+   "Nebula Seraph Owl.png",
+   "Nebula Seraph Owl_Gold.png",
+   "Nebula Seraph Owl_Rainbow.png",
+   "Nebula Seraph Owl_Emission.png",
+   "Nebula Seraph Owl_Flow.png",
+   "Nebula Seraph Owl_Lum.png"
+  ],
+  "triangles": 6028,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Nebula Seraph Owl_Flow.png",
+   "brightness": "Nebula Seraph Owl_Lum.png",
+   "preview": "renders/sheet_SP2_F.png"
+  }
+ },
+ {
+  "name": "Lunar Sovereign Wolf",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Moon Craters",
+  "zone_number": "S12",
+  "rarity": "Common",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/334_Lunar Sovereign Wolf",
+  "files": [
+   "Lunar Sovereign Wolf.fbx",
+   "Lunar Sovereign Wolf.png",
+   "Lunar Sovereign Wolf_Gold.png",
+   "Lunar Sovereign Wolf_Rainbow.png",
+   "Lunar Sovereign Wolf_Emission.png",
+   "Lunar Sovereign Wolf_Flow.png",
+   "Lunar Sovereign Wolf_Lum.png"
+  ],
+  "triangles": 5642,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Lunar Sovereign Wolf_Flow.png",
+   "brightness": "Lunar Sovereign Wolf_Lum.png",
+   "preview": "renders/sheet_SP2_F.png"
+  }
+ },
+ {
+  "name": "Moonstone Golem Bear",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Moon Craters",
+  "zone_number": "S12",
+  "rarity": "Uncommon",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/335_Moonstone Golem Bear",
+  "files": [
+   "Moonstone Golem Bear.fbx",
+   "Moonstone Golem Bear.png",
+   "Moonstone Golem Bear_Gold.png",
+   "Moonstone Golem Bear_Rainbow.png",
+   "Moonstone Golem Bear_Emission.png",
+   "Moonstone Golem Bear_Flow.png",
+   "Moonstone Golem Bear_Lum.png"
+  ],
+  "triangles": 6204,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Moonstone Golem Bear_Flow.png",
+   "brightness": "Moonstone Golem Bear_Lum.png",
+   "preview": "renders/sheet_SP2_F.png"
+  }
+ },
+ {
+  "name": "Nebula Kraken King",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Nebula Reef",
+  "zone_number": "S13",
+  "rarity": "Common",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/337_Nebula Kraken King",
+  "files": [
+   "Nebula Kraken King.fbx",
+   "Nebula Kraken King.png",
+   "Nebula Kraken King_Gold.png",
+   "Nebula Kraken King_Rainbow.png",
+   "Nebula Kraken King_Emission.png",
+   "Nebula Kraken King_Flow.png",
+   "Nebula Kraken King_Lum.png"
+  ],
+  "triangles": 6406,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Nebula Kraken King_Flow.png",
+   "brightness": "Nebula Kraken King_Lum.png",
+   "preview": "renders/sheet_SP2_G.png"
+  }
+ },
+ {
+  "name": "Starlight Leviathan",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Nebula Reef",
+  "zone_number": "S13",
+  "rarity": "Uncommon",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/338_Starlight Leviathan",
+  "files": [
+   "Starlight Leviathan.fbx",
+   "Starlight Leviathan.png",
+   "Starlight Leviathan_Gold.png",
+   "Starlight Leviathan_Rainbow.png",
+   "Starlight Leviathan_Emission.png",
+   "Starlight Leviathan_Flow.png",
+   "Starlight Leviathan_Lum.png"
+  ],
+  "triangles": 6908,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Starlight Leviathan_Flow.png",
+   "brightness": "Starlight Leviathan_Lum.png",
+   "preview": "renders/sheet_SP2_G.png"
+  }
+ },
+ {
+  "name": "Asteroid Colossus Rhino",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Asteroid Belt",
+  "zone_number": "S14",
+  "rarity": "Common",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/340_Asteroid Colossus Rhino",
+  "files": [
+   "Asteroid Colossus Rhino.fbx",
+   "Asteroid Colossus Rhino.png",
+   "Asteroid Colossus Rhino_Gold.png",
+   "Asteroid Colossus Rhino_Rainbow.png",
+   "Asteroid Colossus Rhino_Emission.png",
+   "Asteroid Colossus Rhino_Flow.png",
+   "Asteroid Colossus Rhino_Lum.png"
+  ],
+  "triangles": 5696,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Asteroid Colossus Rhino_Flow.png",
+   "brightness": "Asteroid Colossus Rhino_Lum.png",
+   "preview": "renders/sheet_SP2_G.png"
+  }
+ },
+ {
+  "name": "Meteor King Drake",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Asteroid Belt",
+  "zone_number": "S14",
+  "rarity": "Uncommon",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/341_Meteor King Drake",
+  "files": [
+   "Meteor King Drake.fbx",
+   "Meteor King Drake.png",
+   "Meteor King Drake_Gold.png",
+   "Meteor King Drake_Rainbow.png",
+   "Meteor King Drake_Emission.png",
+   "Meteor King Drake_Flow.png",
+   "Meteor King Drake_Lum.png"
+  ],
+  "triangles": 6984,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Meteor King Drake_Flow.png",
+   "brightness": "Meteor King Drake_Lum.png",
+   "preview": "renders/sheet_SP2_G.png"
+  }
+ },
+ {
+  "name": "Solar Emperor Phoenix",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Solar Forge",
+  "zone_number": "S15",
+  "rarity": "Common",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/343_Solar Emperor Phoenix",
+  "files": [
+   "Solar Emperor Phoenix.fbx",
+   "Solar Emperor Phoenix.png",
+   "Solar Emperor Phoenix_Gold.png",
+   "Solar Emperor Phoenix_Rainbow.png",
+   "Solar Emperor Phoenix_Emission.png",
+   "Solar Emperor Phoenix_Flow.png",
+   "Solar Emperor Phoenix_Lum.png"
+  ],
+  "triangles": 6370,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Solar Emperor Phoenix_Flow.png",
+   "brightness": "Solar Emperor Phoenix_Lum.png",
+   "preview": "renders/sheet_SP2_H.png"
+  }
+ },
+ {
+  "name": "Forge Titan Bull",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Solar Forge",
+  "zone_number": "S15",
+  "rarity": "Uncommon",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/344_Forge Titan Bull",
+  "files": [
+   "Forge Titan Bull.fbx",
+   "Forge Titan Bull.png",
+   "Forge Titan Bull_Gold.png",
+   "Forge Titan Bull_Rainbow.png",
+   "Forge Titan Bull_Emission.png",
+   "Forge Titan Bull_Flow.png",
+   "Forge Titan Bull_Lum.png"
+  ],
+  "triangles": 6528,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Forge Titan Bull_Flow.png",
+   "brightness": "Forge Titan Bull_Lum.png",
+   "preview": "renders/sheet_SP2_H.png"
+  }
+ },
+ {
+  "name": "Comet King Mammoth",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Comet Glacier",
+  "zone_number": "S16",
+  "rarity": "Common",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/346_Comet King Mammoth",
+  "files": [
+   "Comet King Mammoth.fbx",
+   "Comet King Mammoth.png",
+   "Comet King Mammoth_Gold.png",
+   "Comet King Mammoth_Rainbow.png",
+   "Comet King Mammoth_Emission.png",
+   "Comet King Mammoth_Flow.png",
+   "Comet King Mammoth_Lum.png"
+  ],
+  "triangles": 6016,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Comet King Mammoth_Flow.png",
+   "brightness": "Comet King Mammoth_Lum.png",
+   "preview": "renders/sheet_SP2_H.png"
+  }
+ },
+ {
+  "name": "Aurora Seraph Wolf",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Comet Glacier",
+  "zone_number": "S16",
+  "rarity": "Uncommon",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/347_Aurora Seraph Wolf",
+  "files": [
+   "Aurora Seraph Wolf.fbx",
+   "Aurora Seraph Wolf.png",
+   "Aurora Seraph Wolf_Gold.png",
+   "Aurora Seraph Wolf_Rainbow.png",
+   "Aurora Seraph Wolf_Emission.png",
+   "Aurora Seraph Wolf_Flow.png",
+   "Aurora Seraph Wolf_Lum.png"
+  ],
+  "triangles": 6478,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Aurora Seraph Wolf_Flow.png",
+   "brightness": "Aurora Seraph Wolf_Lum.png",
+   "preview": "renders/sheet_SP2_H.png"
+  }
+ },
+ {
+  "name": "Xeno Overlord Gorilla",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Alien Jungle",
+  "zone_number": "S17",
+  "rarity": "Common",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/349_Xeno Overlord Gorilla",
+  "files": [
+   "Xeno Overlord Gorilla.fbx",
+   "Xeno Overlord Gorilla.png",
+   "Xeno Overlord Gorilla_Gold.png",
+   "Xeno Overlord Gorilla_Rainbow.png",
+   "Xeno Overlord Gorilla_Emission.png",
+   "Xeno Overlord Gorilla_Flow.png",
+   "Xeno Overlord Gorilla_Lum.png"
+  ],
+  "triangles": 6684,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Xeno Overlord Gorilla_Flow.png",
+   "brightness": "Xeno Overlord Gorilla_Lum.png",
+   "preview": "renders/sheet_SP2_I.png"
+  }
+ },
+ {
+  "name": "Alien Queen Panther",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Alien Jungle",
+  "zone_number": "S17",
+  "rarity": "Uncommon",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/350_Alien Queen Panther",
+  "files": [
+   "Alien Queen Panther.fbx",
+   "Alien Queen Panther.png",
+   "Alien Queen Panther_Gold.png",
+   "Alien Queen Panther_Rainbow.png",
+   "Alien Queen Panther_Emission.png",
+   "Alien Queen Panther_Flow.png",
+   "Alien Queen Panther_Lum.png"
+  ],
+  "triangles": 6812,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Alien Queen Panther_Flow.png",
+   "brightness": "Alien Queen Panther_Lum.png",
+   "preview": "renders/sheet_SP2_I.png"
+  }
+ },
+ {
+  "name": "Singularity Dragon",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Black Hole",
+  "zone_number": "S18",
+  "rarity": "Common",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/352_Singularity Dragon",
+  "files": [
+   "Singularity Dragon.fbx",
+   "Singularity Dragon.png",
+   "Singularity Dragon_Gold.png",
+   "Singularity Dragon_Rainbow.png",
+   "Singularity Dragon_Emission.png",
+   "Singularity Dragon_Flow.png",
+   "Singularity Dragon_Lum.png"
+  ],
+  "triangles": 5760,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Singularity Dragon_Flow.png",
+   "brightness": "Singularity Dragon_Lum.png",
+   "preview": "renders/sheet_SP2_I.png"
+  }
+ },
+ {
+  "name": "Event Horizon Wolf",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Black Hole",
+  "zone_number": "S18",
+  "rarity": "Uncommon",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/353_Event Horizon Wolf",
+  "files": [
+   "Event Horizon Wolf.fbx",
+   "Event Horizon Wolf.png",
+   "Event Horizon Wolf_Gold.png",
+   "Event Horizon Wolf_Rainbow.png",
+   "Event Horizon Wolf_Emission.png",
+   "Event Horizon Wolf_Flow.png",
+   "Event Horizon Wolf_Lum.png"
+  ],
+  "triangles": 6676,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Event Horizon Wolf_Flow.png",
+   "brightness": "Event Horizon Wolf_Lum.png",
+   "preview": "renders/sheet_SP2_I.png"
+  }
+ },
+ {
+  "name": "Omega Mecha Dragon",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Star Station",
+  "zone_number": "S19",
+  "rarity": "Common",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/355_Omega Mecha Dragon",
+  "files": [
+   "Omega Mecha Dragon.fbx",
+   "Omega Mecha Dragon.png",
+   "Omega Mecha Dragon_Gold.png",
+   "Omega Mecha Dragon_Rainbow.png",
+   "Omega Mecha Dragon_Emission.png",
+   "Omega Mecha Dragon_Flow.png",
+   "Omega Mecha Dragon_Lum.png"
+  ],
+  "triangles": 6050,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Omega Mecha Dragon_Flow.png",
+   "brightness": "Omega Mecha Dragon_Lum.png",
+   "preview": "renders/sheet_SP2_J.png"
+  }
+ },
+ {
+  "name": "Prime Robo Lion",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Star Station",
+  "zone_number": "S19",
+  "rarity": "Uncommon",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/356_Prime Robo Lion",
+  "files": [
+   "Prime Robo Lion.fbx",
+   "Prime Robo Lion.png",
+   "Prime Robo Lion_Gold.png",
+   "Prime Robo Lion_Rainbow.png",
+   "Prime Robo Lion_Emission.png",
+   "Prime Robo Lion_Flow.png",
+   "Prime Robo Lion_Lum.png"
+  ],
+  "triangles": 6314,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Prime Robo Lion_Flow.png",
+   "brightness": "Prime Robo Lion_Lum.png",
+   "preview": "renders/sheet_SP2_J.png"
+  }
+ },
+ {
+  "name": "Universe King Dragon",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Galaxy Throne",
+  "zone_number": "S20",
+  "rarity": "Common",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/358_Universe King Dragon",
+  "files": [
+   "Universe King Dragon.fbx",
+   "Universe King Dragon.png",
+   "Universe King Dragon_Gold.png",
+   "Universe King Dragon_Rainbow.png",
+   "Universe King Dragon_Emission.png",
+   "Universe King Dragon_Flow.png",
+   "Universe King Dragon_Lum.png"
+  ],
+  "triangles": 5672,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Universe King Dragon_Flow.png",
+   "brightness": "Universe King Dragon_Lum.png",
+   "preview": "renders/sheet_SP2_J.png"
+  }
+ },
+ {
+  "name": "Celestial Emperor Lion",
+  "special_version": 2,
+  "variant": 1,
+  "zone": "Galaxy Throne",
+  "zone_number": "S20",
+  "rarity": "Uncommon",
+  "folder": "E:/rainingeggs/codex_pets_v2/models/359_Celestial Emperor Lion",
+  "files": [
+   "Celestial Emperor Lion.fbx",
+   "Celestial Emperor Lion.png",
+   "Celestial Emperor Lion_Gold.png",
+   "Celestial Emperor Lion_Rainbow.png",
+   "Celestial Emperor Lion_Emission.png",
+   "Celestial Emperor Lion_Flow.png",
+   "Celestial Emperor Lion_Lum.png"
+  ],
+  "triangles": 6398,
+  "animations": {
+   "Idle": [
+    1,
+    73
+   ],
+   "Walk": [
+    1,
+    25
+   ],
+   "HappyHatch": [
+    1,
+    49
+   ],
+   "PenLife": [
+    1,
+    193
+   ]
+  },
+  "coat_flow": {
+   "module": "roblox/PetCoatFlow.lua",
+   "maps": "roblox/PetCoatMaps.rbxmx",
+   "position": "Celestial Emperor Lion_Flow.png",
+   "brightness": "Celestial Emperor Lion_Lum.png",
+   "preview": "renders/sheet_SP2_J.png"
+  }
+ }
+]

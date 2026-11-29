@@ -14,7 +14,9 @@ Coordinates: Blender (head turned to -Y like the old pets) -> Roblox mesh space 
 Per frame and part we store D = the transform that moves the rest part to its posed place, written relative to the
 pet's bottom centre bc: rotation quaternion (4 x int8) + translation t = R*bc + T - bc (3 x int16, 1/1000 stud).
 """
-import base64, bpy, bmesh, json, math, pathlib, struct
+import base64, bpy, bmesh, json, math, pathlib, struct, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from defight import defight
 from mathutils import Matrix, Vector
 
 SRC = pathlib.Path(os.environ.get('PETS_SRC', r'E:\rainingeggs\codex_pets_all'))
@@ -53,6 +55,7 @@ for e in manifest:
     new = [o for o in bpy.data.objects if o not in before]
     arm = next(o for o in new if o.type == 'ARMATURE')
     src = next(o for o in new if o.type == 'MESH')
+    defight(src)   # v302: no coplanar overlapping faces (z-fighting flicker)
     z, i = e['zone_number'], RARITY[e['rarity']]
     key = f'{z}_{i}' + (f"_{e['variant']}" if e.get('variant', 1) > 1 else '')   # v153: variants
     arm.animation_data_create()

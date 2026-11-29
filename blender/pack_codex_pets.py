@@ -7,7 +7,9 @@ After the import + save: py blender\harvest_meshes.py "<saved .rbxlx>" -> game\m
   E:\tools\blender-4.2.3-windows-x64\blender.exe -b --python pack_codex_pets.py
 -> blender\out\RainingEggsPets3.fbx
 """
-import bpy, json, math, pathlib
+import bpy, json, math, pathlib, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from defight import defight
 
 SRC = pathlib.Path(os.environ.get('PETS_SRC', r'E:\rainingeggs\codex_pets_all'))
 OUT = pathlib.Path(__file__).resolve().parent / 'out' / os.environ.get('PETS_OUT', 'RainingEggsPets3.fbx')
@@ -56,6 +58,7 @@ for k, e in enumerate(manifest):
     if len(meshes) > 1:
         bpy.ops.object.join()
     ob = bpy.context.view_layer.objects.active
+    defight(ob)   # v302: no coplanar overlapping faces (z-fighting flicker)
     ob.rotation_euler[2] += math.pi                    # Codex: head to +Y -> old pets: head to -Y
     bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
     bpy.ops.object.origin_set(type='ORIGIN_GEOMETRY', center='BOUNDS')

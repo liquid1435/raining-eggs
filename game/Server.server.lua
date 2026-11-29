@@ -327,7 +327,7 @@ end
 local function petList(list)
 	local t = {}
 	for _, pet in ipairs(list) do
-		table.insert(t, pet.z .. "_" .. pet.i .. "_" .. (pet.t or 1) .. ((pet.v or 1) > 1 and ("_" .. pet.v) or "")) -- v153: _v
+		table.insert(t, C.petStr(pet)) -- v153: _v, v302: _m (mutation)
 	end
 	return table.concat(t, ",")
 end
@@ -474,7 +474,7 @@ local function label(model, pet, mult)
 		st.Parent = t
 		t.Parent = bb
 	end
-	line(C.petName(pet), 0, 0.42, TIER_COLOR[pet.t] or C.RARITY[pet.i].color)
+	line(C.petName(pet), 0, 0.42, TIER_COLOR[pet.t] or C.rarOf(pet).color)
 	line("$" .. C.fmt(C.petIncome(pet) * mult) .. "/s", 0.42, 0.33, Color3.fromRGB(255, 222, 60))
 	line(C.traitText(pet), 0.75, 0.25, Color3.fromRGB(200, 235, 255)) -- v250: the pet's trait (+ bonus for Epic / Legendary)
 	bb.Parent = root
@@ -699,7 +699,7 @@ local function fuse(d)
 		for k, e in ipairs(all) do
 			local pet = e.pet
 			if pet.t < #C.TIER then
-				local key = pet.z .. "_" .. pet.i .. "_" .. pet.t .. "_" .. (pet.v or 1)
+				local key = pet.z .. "_" .. pet.i .. "_" .. pet.t .. "_" .. (pet.v or 1) .. "_" .. (pet.m or 0)
 				groups[key] = groups[key] or {}
 				table.insert(groups[key], k)
 				if #groups[key] == C.FUSE then
@@ -712,7 +712,7 @@ local function fuse(d)
 						eq = eq or all[k2].eq
 						table.remove(all, k2)
 					end
-					local new = { z = pet.z, i = pet.i, t = pet.t + 1, v = pet.v }
+					local new = { z = pet.z, i = pet.i, t = pet.t + 1, v = pet.v, m = pet.m }
 					table.insert(all, { pet = new, eq = eq })
 					table.insert(made, new)
 					again = true
@@ -1398,8 +1398,10 @@ local function load(plr)
 		for _, pet in ipairs(type(list) == "table" and list or {}) do
 			local t = type(pet) == "table" and (tonumber(pet.t) or 1)
 			if t and C.ZONES[pet.z] and C.ZONES[pet.z].pets[pet.i] and C.TIER[t] then
-				local v = math.clamp(math.floor(tonumber(pet.v) or 1), 1, C.variantCount(pet.z, pet.i))
-				table.insert((into == pets and #pets < C.PEN_MAX + penLv) and pets or stored, { z = pet.z, i = pet.i, t = t, v = v > 1 and v or nil, px = tonumber(pet.px), pz = tonumber(pet.pz) })
+				local v = C.validV(pet.z, pet.i, pet.v) -- v302: royal (101..) and zone specials (201, 202) survive a reload
+				local m = tonumber(pet.m)
+				m = m and C.MUTATIONS[m] and m or nil
+				table.insert((into == pets and #pets < C.PEN_MAX + penLv) and pets or stored, { z = pet.z, i = pet.i, t = t, v = v > 1 and v or nil, m = m, px = tonumber(pet.px), pz = tonumber(pet.pz) })
 			end
 		end
 	end
@@ -1750,11 +1752,22 @@ local function hatchBag(plr, only, limit)
 		-- v152: the coat (normal / Gold / Rainbow) is rolled at hatch: C.TIER_ODDS by egg kind
 		local pet = { z = egg.z, i = idx, t = math.clamp(math.floor(egg.tier or C.rollTier(egg.kind, eventKey() == "rainbow")), 1, #C.TIER) }
 		pet.v = royal and (100 + royal) or rollVariant(pet, d)
+		if royal then
+			pet.m = C.rollMutation() -- v302: Royal Egg pets can get a MUTATION (bonus for the player)
+			if pet.m then
+				say(plr, "MUTATION! " .. C.mutText(pet), "legend")
+			end
+		elseif not egg.force and math.random() < math.min((egg.luck or 1) / C.SPECIAL_ODDS, C.SPECIAL_MAXP) then
+			pet.i, pet.v = 5, 200 + (math.random() < C.SPECIAL_SECOND and 2 or 1) -- v302: one of the zone's 2 SPECIAL pets
+		end
 		if royal and C.ROYAL_PETS[royal].secret then
 			Notice:FireAllClients(plr.DisplayName .. " hatched the SECRET King Lion from a Royal Egg!", "legend")
 		end
 		local def = C.petDef(pet)
-		local odds = C.RARITY[idx].odds
+		local odds = C.rarOf(pet).odds
+		if C.specialOf(pet) then
+			Notice:FireAllClients(plr.DisplayName .. " hatched a SPECIAL " .. def.name .. "! (1 in " .. C.comma(odds) .. ")", "legend")
+		end
 		table.insert(d.carry, pet)
 		d.caught = d.caught + 1
 		if odds > d.bestOdds then
@@ -1773,7 +1786,7 @@ local function hatchBag(plr, only, limit)
 			end
 		end
 		Hatch:FireClient(plr, pet, egg.kind, isNew, 1)
-		if idx == #C.RARITY then
+		if idx == #C.RARITY and not royal and not C.specialOf(pet) then
 			Notice:FireAllClients(plr.DisplayName .. " hatched a LEGENDARY " .. def.name .. "! (1 in " .. C.comma(odds) .. ")", "legend")
 		end
 	end
