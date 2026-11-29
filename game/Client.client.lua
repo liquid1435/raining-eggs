@@ -3664,10 +3664,27 @@ _G.PERF_ON(RunService.RenderStepped, "Client:3565", function()
 	local camPos = cam and cam.CFrame.Position
 	if camPos then
 		local penFrame = math.floor(now * 60) -- (no new main-chunk local: the chunk is near the 200-local limit)
+		local fullLeft = C.LOW and 10 or 22 -- v326 (user: 6 players x 15 pets): at most this many pets animate every frame
 		for model, info in pairs(penPets) do
 			-- v252 (user: lag near pets): animate pets up to 120 studs away; past 45 studs only every 3rd frame
 			local dist = ((info.pos or info.cf.Position) - camPos).Magnitude
-			if dist < (C.LOW and 80 or 120) and (dist < (C.LOW and 30 or 45) or (penFrame + math.floor(info.phase * 10)) % 3 == 0) then
+			local slot = penFrame + math.floor(info.phase * 10)
+			if slot % 30 == 0 then -- v326: particles only on pets near you (2 x per second check)
+				local on = dist < (C.LOW and 45 or 70)
+				for _, nm in ipairs({ "TraitFX", "CoatSparkles" }) do
+					local h = model:FindFirstChild(nm, true)
+					for _, e in ipairs(h and h:GetChildren() or {}) do
+						if e:IsA("ParticleEmitter") and e.Enabled ~= on then
+							e.Enabled = on
+						end
+					end
+				end
+			end
+			local full = dist < (C.LOW and 30 or 45) and fullLeft > 0
+			if full then
+				fullLeft = fullLeft - 1
+			end
+			if dist < (C.LOW and 80 or 120) and (full or slot % (dist < 45 and 2 or 4) == 0) then
 				-- lively idle: bouncy hop that leans into the jump, a little wiggle, looks around, and a happy spin-jump now and then
 				local t = now * 2.4 + info.phase
 				local s = math.sin(t)
