@@ -158,27 +158,16 @@ local pct = new("TextLabel", {
 	Font = Enum.Font.LuckiestGuy, TextScaled = true, Text = "0%", TextColor3 = GOLD, TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 9,
 }, panel)
 stroke(pct, 2.5)
+-- clean bar: dark rounded track + one rounded green fill (no stripes / gloss / black outline)
 local barBg = new("Frame", {
-	Position = UDim2.fromScale(0.06, 0.42), Size = UDim2.fromScale(0.88, 0.2), BackgroundColor3 = Color3.fromRGB(12, 8, 30),
-	BorderSizePixel = 0, ZIndex = 9, ClipsDescendants = true,
+	Position = UDim2.fromScale(0.06, 0.44), Size = UDim2.fromScale(0.88, 0.16), BackgroundColor3 = Color3.fromRGB(44, 34, 86),
+	BorderSizePixel = 0, ZIndex = 9,
 }, panel)
-corner(barBg)
-stroke(barBg, 2.5, Color3.fromRGB(0, 0, 0))
-local fill = new("Frame", { Size = UDim2.fromScale(0.03, 1), BackgroundColor3 = WHITE, BorderSizePixel = 0, ZIndex = 10, ClipsDescendants = true }, barBg)
-corner(fill)
-new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(170, 255, 120), Color3.fromRGB(40, 175, 70)) }, fill)
--- moving diagonal stripes inside the fill
-local stripes = new("Frame", { Size = UDim2.new(2, 0, 1, 0), BackgroundTransparency = 1, ZIndex = 11 }, fill)
-for k = 0, 39 do
-	new("Frame", {
-		Position = UDim2.fromScale(k / 40, -0.5), Size = UDim2.new(0, 10, 2, 0), Rotation = 30, BorderSizePixel = 0,
-		BackgroundColor3 = WHITE, BackgroundTransparency = 0.8, ZIndex = 11,
-	}, stripes)
-end
-new("Frame", { -- gloss on the top half
-	Position = UDim2.fromScale(0, 0.08), Size = UDim2.fromScale(1, 0.38), BackgroundColor3 = WHITE, BackgroundTransparency = 0.6,
-	BorderSizePixel = 0, ZIndex = 12,
-}, fill)
+corner(barBg, UDim.new(1, 0))
+local fill = new("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = WHITE, BorderSizePixel = 0, ZIndex = 10 }, barBg)
+corner(fill, UDim.new(1, 0))
+new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(150, 245, 110), Color3.fromRGB(60, 190, 80)) }, fill)
+local stripes = { Position = UDim2.new() } -- (kept for the animation loop, no longer drawn)
 local tip = new("TextLabel", {
 	Position = UDim2.fromScale(0.06, 0.7), Size = UDim2.fromScale(0.88, 0.2), BackgroundTransparency = 1,
 	Font = Enum.Font.FredokaOne, TextScaled = true, Text = "", TextColor3 = Color3.fromRGB(210, 200, 255), ZIndex = 9,
@@ -224,41 +213,47 @@ local anim = RunService.RenderStepped:Connect(function(dt)
 	end
 end)
 
-local shown = 0.03
-local function setProgress(p, text)
-	shown = math.max(shown, math.clamp(p, 0.03, 1))
-	TweenService:Create(fill, TweenInfo.new(0.25, Enum.EasingStyle.Quad), { Size = UDim2.fromScale(shown, 1) }):Play()
-	pct.Text = math.floor(shown * 100 + 0.5) .. "%"
-	if text then
-		status.Text = text
+-- The bar fills smoothly over LOAD_TIME seconds so meshes/textures have time to render under the screen.
+local LOAD_TIME = 30
+local ready = false
+task.spawn(function()
+	if not game:IsLoaded() then
+		game.Loaded:Wait()
 	end
-end
-
--- 1) the place itself
-if not game:IsLoaded() then
-	setProgress(0.1, "Loading the world...")
-	game.Loaded:Wait()
-end
-setProgress(0.3, "Loading the map...")
-spawnEggs()
-workspace:WaitForChild("Map", 20)
--- 2) your character
-setProgress(0.45, "Getting you ready...")
-if not plr.Character then
-	plr.CharacterAdded:Wait()
-end
--- 3) meshes and textures: wait until the download queue is (almost) empty
-local startQ = math.max(CP.RequestQueueSize, 1)
-while os.clock() - t0 < 30 do
-	local q = CP.RequestQueueSize
-	setProgress(0.45 + 0.53 * (1 - math.min(q, startQ) / startQ), "Loading pets and eggs...")
-	if q <= 5 and os.clock() - t0 > 3 then
+	spawnEggs()
+	workspace:WaitForChild("Map", 20)
+	if not plr.Character then
+		plr.CharacterAdded:Wait()
+	end
+	ready = true
+end)
+local STAGES = {
+	{ 0.0, "Loading the world..." },
+	{ 0.2, "Loading the map..." },
+	{ 0.4, "Getting you ready..." },
+	{ 0.55, "Loading pets and eggs..." },
+	{ 0.85, "Almost there..." },
+}
+while true do
+	local p = math.min((os.clock() - t0) / LOAD_TIME, 1)
+	if p >= 1 and not ready then
+		p = 0.99 -- never show 100% before the world and character exist
+	end
+	fill.Size = UDim2.fromScale(p, 1)
+	pct.Text = math.floor(p * 100) .. "%"
+	for _, s in ipairs(STAGES) do
+		if p >= s[1] then
+			status.Text = s[2]
+		end
+	end
+	if p >= 1 then
 		break
 	end
-	task.wait(0.2)
+	task.wait()
 end
-setProgress(1, "Ready!")
-task.wait(0.7) -- one more moment so the first frames are rendered under the screen
+status.Text = "Ready!"
+pct.Text = "100%"
+task.wait(0.5)
 
 -- soft white flash, then everything fades
 local flash = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = WHITE, BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 50 }, gui)
