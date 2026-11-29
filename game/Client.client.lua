@@ -5968,12 +5968,12 @@ do
 	-- (tap + place = one step, the pet often goes straight to the pen), 4 treadmill, 5 catch an egg.
 	local VIS = { 1, 2, 3, 3, 4, 5 } -- server step (Tut 1..6) -> visible step
 	local stepBg = make("Frame", { Position = UDim2.fromScale(0.12, 0.7), Size = UDim2.fromScale(0.66, 0.16),
-		BackgroundColor3 = Color3.fromRGB(40, 20, 80), BorderSizePixel = 0, Visible = false, ZIndex = 3 }, hintPill)
+		BackgroundColor3 = Color3.fromRGB(22, 10, 45), BorderSizePixel = 0, Visible = false, ZIndex = 3 }, hintPill)
 	make("UICorner", { CornerRadius = UDim.new(1, 0) }, stepBg)
 	make("UIStroke", { Thickness = 2, Color = WHITE, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, stepBg)
 	local stepFill = make("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = WHITE, BorderSizePixel = 0, ZIndex = 4 }, stepBg)
 	make("UICorner", { CornerRadius = UDim.new(1, 0) }, stepFill)
-	make("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(140, 255, 120), Color3.fromRGB(40, 190, 70)) }, stepFill)
+	make("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(150, 95, 235), Color3.fromRGB(80, 35, 160)) }, stepFill) -- v310 (user): darker violet, not green
 	local stepT = make("TextLabel", { BackgroundTransparency = 1, Position = UDim2.fromScale(0.8, 0.62), Size = UDim2.fromScale(0.16, 0.3),
 		Font = Enum.Font.LuckiestGuy, TextScaled = true, TextColor3 = WHITE, Text = "", Visible = false, ZIndex = 4 }, hintPill)
 	make("UIStroke", { Thickness = 2, Color = BLACK }, stepT)
