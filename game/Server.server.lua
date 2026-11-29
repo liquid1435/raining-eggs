@@ -256,7 +256,7 @@ end)
 
 local function zonesDone(d)
 	local n = 0
-	for z = 1, C.NZ do
+	for z = 1, C.TOTAL do -- v310: world 2 zones complete the index too (+cash)
 		local all = true
 		for i = 1, #C.RARITY do
 			local got = d.index[z .. "_" .. i]

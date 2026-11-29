@@ -252,7 +252,7 @@ function C.w2Z0(zoneIndex)
 	return (zoneIndex - C.NZ - 1) * C.ZONE_LEN
 end
 
-C.PET_COUNT = C.NZ * #C.RARITY
+C.PET_COUNT = C.TOTAL * #C.RARITY -- v310: world 2 zones count in the index
 
 -- ============================================================ ZONE GATES (tweak here)
 -- Cash price to open each zone, in order. Zone 1 is free. Change a number = change the price.

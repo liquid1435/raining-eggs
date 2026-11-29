@@ -1223,7 +1223,7 @@ local bonusText = title(bonusFace, UDim2.fromScale(0.9, 0.62), UDim2.fromScale(0
 bonusText.Font = Enum.Font.FredokaOne
 bonusText.ZIndex = 2
 
-local NZ, NR = C.NZ, #C.RARITY
+local NZ, NR = C.TOTAL, #C.RARITY -- v310: the index covers world 2 too (zones 11-20)
 local selZone = 1
 local found = {}
 local tabs = {}
@@ -1235,7 +1235,7 @@ make("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.Layo
 make("UIPadding", { PaddingTop = UDim.new(0, 4), PaddingLeft = UDim.new(0, 4), PaddingRight = UDim.new(0, 10) }, tabList)
 local TAB_COL, TAB_ON = Color3.fromRGB(70, 76, 200), Color3.fromRGB(60, 200, 80)
 for z = 1, NZ do
-	local b = make("TextButton", { BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Size = UDim2.new(1, 0, 0, 40), LayoutOrder = z, ZIndex = 2 }, tabList)
+	local b = make("TextButton", { BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Size = UDim2.new(1, 0, 0, 40), LayoutOrder = z * 10, ZIndex = 2 }, tabList)
 	make("UIAspectRatioConstraint", { AspectRatio = 4.3, DominantAxis = Enum.DominantAxis.Width }, b)
 	local holder, faceF = lip(b, TAB_COL, UDim2.fromScale(1, 0.86), UDim2.fromScale(0, 0), nil, 0.35)
 	local name = title(faceF, UDim2.fromScale(0.66, 0.62), UDim2.fromScale(0.07, 0.17), 30, (C.ZONES[z].name:match("^%S+") or C.ZONES[z].name):upper())
@@ -1255,7 +1255,13 @@ end
 -- v302 (user): SPECIAL PETS tab at the end of the zone list (the 40 zone specials, ??? until found)
 local SI = { SPC = C.SPECIAL_RAR.color, cards = {}, found = {} } -- v302: one local for the SPECIAL page
 do
-	local b = make("TextButton", { BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Size = UDim2.new(1, 0, 0, 40), LayoutOrder = NZ + 1, ZIndex = 2 }, tabList)
+	-- v310 (user: where is world 2?): section titles in the zone list
+	for _, h in ipairs({ { 0, "WORLD 1" }, { C.COSMIC.first * 10 - 5, "WORLD 2" }, { NZ * 10 + 5, "SPECIAL" } }) do
+		local l = make("TextLabel", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 30), LayoutOrder = h[1], ZIndex = 2,
+			Font = Enum.Font.LuckiestGuy, TextScaled = true, TextColor3 = Color3.fromRGB(120, 70, 220), Text = h[2], TextXAlignment = Enum.TextXAlignment.Left }, tabList)
+		make("UIAspectRatioConstraint", { AspectRatio = 9, DominantAxis = Enum.DominantAxis.Width }, l)
+	end
+	local b = make("TextButton", { BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Size = UDim2.new(1, 0, 0, 40), LayoutOrder = NZ * 10 + 10, ZIndex = 2 }, tabList)
 	make("UIAspectRatioConstraint", { AspectRatio = 4.3, DominantAxis = Enum.DominantAxis.Width }, b)
 	local holder, faceF = lip(b, SI.SPC, UDim2.fromScale(1, 0.86), UDim2.fromScale(0, 0), nil, 0.35)
 	local name = title(faceF, UDim2.fromScale(0.62, 0.62), UDim2.fromScale(0.07, 0.17), 30, "SPECIAL")
@@ -1326,7 +1332,16 @@ SI.grid = make("ScrollingFrame", {
 	Visible = false, BackgroundTransparency = 1, BorderSizePixel = 0, Size = UDim2.fromScale(0.655, 0.59), Position = UDim2.fromScale(0.32, 0.27),
 	ScrollBarThickness = 10, ScrollBarImageColor3 = Color3.fromRGB(255, 120, 220), CanvasSize = UDim2.new(), ScrollingDirection = Enum.ScrollingDirection.Y, ZIndex = 2,
 }, ii)
-SI.lay = make("UIGridLayout", { CellSize = UDim2.fromScale(0.185, 0.47), CellPadding = UDim2.fromScale(0.012, 0.025), SortOrder = Enum.SortOrder.LayoutOrder }, SI.grid)
+SI.lay = make("UIGridLayout", { CellSize = UDim2.fromOffset(100, 150), CellPadding = UDim2.fromOffset(8, 10), SortOrder = Enum.SortOrder.LayoutOrder }, SI.grid)
+-- v310 (user: the SPECIAL page showed 5 giant grey cards): cell size in pixels from the grid's own width (scale sizes
+-- inside a ScrollingFrame follow the canvas, which grew with them)
+local function specCells()
+	local w = SI.grid.AbsoluteSize.X - 22
+	local cw = math.max(40, math.floor((w - 4 * 8) / 5))
+	SI.lay.CellSize = UDim2.fromOffset(cw, math.floor(cw * 1.45))
+end
+SI.grid:GetPropertyChangedSignal("AbsoluteSize"):Connect(specCells)
+specCells()
 make("UIPadding", { PaddingTop = UDim.new(0, 4), PaddingLeft = UDim.new(0, 4), PaddingRight = UDim.new(0, 14) }, SI.grid)
 SI.lay:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
 	SI.grid.CanvasSize = UDim2.fromOffset(0, SI.lay.AbsoluteContentSize.Y + 12)
