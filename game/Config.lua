@@ -625,9 +625,9 @@ function C.traitText(pet)
 end
 
 -- upgrades: level starts at 0
-C.MAX_LV = { train = 60, basket = 19, luck = 20, pen = 10 }
+C.MAX_LV = { train = 60, basket = 19, luck = 20, pen = 5 } -- v322 (user): pen upgrades +5 only (10 + 5 = 15 pets)
 -- v232: PEN SPACE upgrade (UPGRADES menu, replaces TRAINING there): level n = C.PEN_MAX + n pets in your pen
-C.PEN_COST = { 300, 4e3, 6e4, 9e5, 1.5e7, 2.5e8, 5e9, 1e11, 2.5e12, 7e13 }
+C.PEN_COST = { 500, 5e4, 1e7, 5e9, 5e12 } -- v322: cheap first, then each step much dearer
 -- 20 baskets you BUY one after another (no upgrades); basket k holds 2 + k pets and hangs on your back (Blender mesh Basket_k)
 -- BasketLv 0 = basket 1 (free), BasketLv 19 = basket 20
 C.BASKETS = {

@@ -14,6 +14,13 @@ local heartbeat
 local period = 1 / 12
 -- v252 (user: lag near pets): at most 12 coat repaints per second in total, not one every frame
 local BUDGET, lastPaint = 1 / 12, 0
+do -- v322: phones repaint the coats half as often and at x2 (less memory + work)
+	local U = game:GetService("UserInputService")
+	if U.TouchEnabled and not U.KeyboardEnabled then
+		BUDGET = 1 / 6
+		UPSCALE = { 2, 1 }
+	end
+end
 local white = Color3.new(1, 1, 1)
 
 local function channels(tier, phase)

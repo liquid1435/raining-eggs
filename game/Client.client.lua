@@ -9,6 +9,10 @@ local Debris = game:GetService("Debris")
 local SoundService = game:GetService("SoundService")
 local Lighting = game:GetService("Lighting")
 local C = require(RS:WaitForChild("Config"))
+do -- v322 (user: no lag on phone): C.LOW = touch device without keyboard -> fewer particles, pets animated less far
+	local U = game:GetService("UserInputService")
+	C.LOW = U.TouchEnabled and not U.KeyboardEnabled
+end
 
 local plr = Players.LocalPlayer
 local Remotes = RS:WaitForChild("Remotes")
@@ -2463,7 +2467,7 @@ penWalk = function(model, info, now)
 		info.rad = ok and math.clamp(math.max(ext.X, ext.Z) * 0.42, 1, 8) or 2
 	end
 	local c = info.penC
-	if c then
+	if c and C.PEN_PUSH then -- v322 (user: pets glitch when they bump): off - pets walk through each other
 		local push = Vector3.zero
 		for _, o in pairs(penPets) do
 			if o ~= info and o.penC == c then
@@ -3620,7 +3624,7 @@ RunService.RenderStepped:Connect(function()
 		for model, info in pairs(penPets) do
 			-- v252 (user: lag near pets): animate pets up to 120 studs away; past 45 studs only every 3rd frame
 			local dist = ((info.pos or info.cf.Position) - camPos).Magnitude
-			if dist < 120 and (dist < 45 or (penFrame + math.floor(info.phase * 10)) % 3 == 0) then
+			if dist < (C.LOW and 80 or 120) and (dist < (C.LOW and 30 or 45) or (penFrame + math.floor(info.phase * 10)) % 3 == 0) then
 				-- lively idle: bouncy hop that leans into the jump, a little wiggle, looks around, and a happy spin-jump now and then
 				local t = now * 2.4 + info.phase
 				local s = math.sin(t)
@@ -3680,6 +3684,9 @@ local SHOW = {
 	beltSpeed = 9,    -- studs per second
 	sparkles = 14,    -- particles per second
 }
+if C.LOW then -- v322: lighter treadmill show on phones
+	SHOW.ringCubes, SHOW.orbit, SHOW.stripes, SHOW.sparkles = 6, 4, 3, 6
+end
 local okMeta, PROPS = pcall(function()
 	return require(RS:WaitForChild("PropsMeta", 3))
 end)
@@ -5497,7 +5504,7 @@ task.spawn(function()
 		e.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.3, math.clamp(size.Magnitude * 0.05, 0.3, 1.4)), NumberSequenceKeypoint.new(1, 0) })
 		e.Transparency = NumberSequence.new(0.1)
 		e.Lifetime = NumberRange.new(0.6, 1.1)
-		e.Rate = tier == 2 and 7 or 11
+		e.Rate = (tier == 2 and 7 or 11) * (C.LOW and 0.5 or 1)
 		e.Speed = NumberRange.new(0.4, 1.2)
 		e.SpreadAngle = Vector2.new(180, 180)
 		e.Rotation = NumberRange.new(0, 360)
@@ -6151,7 +6158,7 @@ task.spawn(function()
 			local sz = math.clamp(size.Magnitude * 0.06, 0.25, 1.6) * fx[7] * (0.8 + 0.08 * r)
 			e.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.25, sz), NumberSequenceKeypoint.new(1, 0) })
 			e.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(1, 1) })
-			e.Rate = RATE[r] or 2
+			e.Rate = (RATE[r] or 2) * (C.LOW and 0.4 or 1)
 			e.SpreadAngle = Vector2.new(180, 180)
 			e.Rotation = NumberRange.new(0, 360)
 			e.RotSpeed = NumberRange.new(-60, 60)
